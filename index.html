@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haven Bank: capstone - Nicole Camello</title>
+<meta name="claude:search" content="A 15-slide interactive pitch deck for a fictional digital bank called Haven Bank, built for young professionals, in a calm teal glass-app style. It covers customers, products, the balance sheet, liquidity, capital and a three-year path to profit, with a live stress-test slider, an animated ten-day bank-run simulator, a mock mobile app and a closing funding ask. Navigate with arrow keys; also known as a capstone presentation or HTML slide deck.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="14" fill="%23071F27"/%3E%3Cpath d="M16 50V31a16 16 0 0 1 32 0v19" fill="none" stroke="%235ED3C9" stroke-width="6" stroke-linecap="round"/%3E%3Ccircle cx="32" cy="35" r="6" fill="%235ED3C9"/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A2A33; --ink2:#0F3A45; --ink3:#16505F; --cream:#F2F3F1; --paper:#FFFFFF;
+  --brass:#0E7C8C; --brassl:#5ED3C9; --sage:#2F9E7A; --sagel:#8FD9BF; --terra:#E5604D; --amber:#E0A33B;
+  --line:rgba(10,42,51,.16); --linel:rgba(234,246,247,.18);
+  --serif:'Plus Jakarta Sans','Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --sans:'Inter','Geist',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#070e18;overflow:hidden;font-family:var(--sans);color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:var(--ink);overflow:hidden}
+.slide{position:absolute;inset:0;padding:88px 112px 96px;display:none;font-size:27px;line-height:1.38}
+.slide.active{display:block}
+
+
+
+.slide>*{position:relative}
+.eyebrow{font-family:var(--mono);font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+.dark .eyebrow{color:var(--brassl)}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:1.05}
+h2{font-size:64px;max-width:1500px}
+h2 em{font-style:italic;color:var(--brass)}
+.dark h2 em{color:var(--brassl)}
+.lead{font-size:28px;max-width:1400px;margin-top:18px;opacity:.82}
+.foot{position:absolute;left:112px;right:112px;bottom:34px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:15px;letter-spacing:.08em;opacity:.55}
+.foot b{font-weight:400}
+.rise{opacity:0}
+.slide.active .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*90ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 30px;box-shadow:0 14px 34px -22px rgba(10,42,51,.4)}
+.dark .card{background:var(--ink2);border-color:var(--linel);box-shadow:none}
+.card h3{font-family:var(--serif);font-weight:500;font-size:34px;margin-bottom:8px}
+.card .tag{font-family:var(--mono);font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
+.dark .card .tag{color:var(--brassl)}
+.grid{display:grid;gap:26px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.mono{font-family:var(--mono)}
+.big{font-family:var(--serif);font-size:84px;line-height:1;font-weight:500}
+.small{font-size:22px;opacity:.75}
+.muted{opacity:.65}
+ul.tight{list-style:none}
+ul.tight li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid var(--line)}
+.dark ul.tight li{border-color:var(--linel)}
+ul.tight li::before{content:"";position:absolute;left:2px;top:22px;width:10px;height:10px;border:2px solid var(--brass);transform:rotate(45deg)}
+ul.tight li:last-child{border-bottom:0}
+.pill{display:inline-block;font-family:var(--mono);font-size:16px;letter-spacing:.08em;padding:5px 12px;border-radius:99px;border:1px solid currentColor}
+.ok{color:var(--sage)}.warn{color:var(--amber)}.bad{color:var(--terra)}
+.btn{font-family:var(--mono);font-size:18px;letter-spacing:.1em;text-transform:uppercase;padding:14px 26px;border-radius:10px;border:1px solid var(--brass);background:transparent;color:inherit;cursor:pointer}
+.btn.solid{background:var(--brass);color:var(--ink);font-weight:600}
+.btn:hover{filter:brightness(1.12)}
+.seg{display:inline-flex;border:1px solid var(--brass);border-radius:10px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:17px;letter-spacing:.08em;text-transform:uppercase;padding:12px 22px;background:transparent;color:inherit;border:0;cursor:pointer}
+.seg button.on{background:var(--brass);color:var(--ink);font-weight:600}
+table.t{width:100%;border-collapse:collapse;font-size:24px}
+table.t th{font-family:var(--mono);font-size:16px;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:var(--brass);padding:8px 10px;border-bottom:2px solid var(--brass)}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.dark table.t td{border-color:var(--linel)}
+table.t td.n,table.t th.n{text-align:right;font-family:var(--mono)}
+svg text{font-family:var(--sans)}
+/* HERO */
+.hero{padding:0}
+.nav{display:flex;align-items:center;gap:44px;padding:34px 112px;border-bottom:1px solid var(--linel);font-size:21px}
+.nav .brand{display:flex;align-items:center;gap:16px;font-family:var(--serif);font-size:34px;margin-right:auto;letter-spacing:.01em}
+.nav a{opacity:.8}
+.hero-body{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;padding:70px 112px 0}
+.hero h1{font-size:112px;max-width:900px}
+.hero h1 em{color:var(--brassl);font-style:italic}
+.hero .sub{font-size:30px;max-width:780px;margin:28px 0 38px;opacity:.85}
+.facts{position:absolute;left:112px;right:112px;bottom:104px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.facts .card{padding:22px 28px}
+.facts .tag{margin-bottom:4px}
+.debit{width:560px;height:350px;border-radius:24px;padding:34px 38px;position:relative;
+  background:linear-gradient(135deg,#1c3556,#0b1626 60%),var(--ink2);border:1px solid rgba(94,211,201,.5);
+  box-shadow:0 40px 70px -30px #000,inset 0 0 0 8px rgba(14,124,140,.07);transform:rotate(-4deg)}
+.debit .chip{width:68px;height:52px;border-radius:9px;background:linear-gradient(135deg,#e6c98d,#a87c3a);margin-top:46px}
+.debit .num{font-family:var(--mono);font-size:30px;letter-spacing:.18em;margin-top:34px;color:var(--brassl)}
+.debit .nm{position:absolute;left:38px;bottom:30px;font-family:var(--mono);font-size:18px;letter-spacing:.14em;opacity:.8}
+.debit .lg{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:28px}
+.chips{display:flex;flex-direction:column;gap:14px;margin:34px 0 0 90px}
+/* personas */
+.persona .av{width:70px;height:70px;border-radius:50%;background:var(--ink);color:var(--brassl);display:grid;place-items:center;font-family:var(--serif);font-size:34px;margin-bottom:14px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:23px}
+.kv span:last-child{font-family:var(--mono)}
+/* bars */
+.bar{height:34px;border-radius:6px;background:var(--brass)}
+.hb{display:grid;grid-template-columns:260px 1fr 90px;gap:16px;align-items:center;margin:12px 0;font-size:23px}
+.hb .tr{background:rgba(10,42,51,.08);border-radius:6px;height:34px;overflow:hidden}
+.dark .hb .tr{background:rgba(234,246,247,.1)}
+.hb .tr i{display:block;height:100%;background:var(--brass);border-radius:6px;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.hb .v{font-family:var(--mono);text-align:right}
+/* phone */
+.phone{width:400px;height:800px;border-radius:56px;background:#05090f;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 2px #2a3a52;position:relative}
+.phone .notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:120px;height:30px;border-radius:20px;background:#05090f;z-index:3}
+.screen{width:100%;height:100%;border-radius:44px;background:var(--cream);color:var(--ink);overflow:hidden;position:relative;font-size:19px;line-height:1.3}
+.scr{position:absolute;inset:0;padding:64px 24px 24px;opacity:0;pointer-events:none;transition:opacity .35s}
+.scr.on{opacity:1;pointer-events:auto}
+.scr h4{font-family:var(--serif);font-weight:500;font-size:28px;margin-bottom:4px}
+.scr .bal{font-family:var(--serif);font-size:52px;margin:6px 0 14px}
+.scr .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:18px}
+.scr .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.scr .meter{height:10px;border-radius:6px;background:rgba(10,42,51,.12);overflow:hidden;margin-top:8px}
+.scr .meter i{display:block;height:100%;background:var(--sage)}
+.scr .badge{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:rgba(47,158,122,.22);color:#3d6a58}
+.scr .go{display:block;text-align:center;margin-top:14px;background:var(--ink);color:var(--brassl);border-radius:12px;padding:13px;font-family:var(--mono);font-size:15px;letter-spacing:.1em}
+.step{display:flex;gap:12px;align-items:center;padding:8px 0;font-size:17px}
+.step b{width:26px;height:26px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.step b.h{background:var(--brass)}
+.tabs{display:flex;gap:10px;margin-top:20px;justify-content:center}
+.tabs button{font-family:var(--mono);font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--brass);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer}
+.tabs button.on{background:var(--brass);color:var(--ink);font-weight:600}
+/* balance sheet */
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.bs h3{font-family:var(--mono);font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);padding-bottom:8px;border-bottom:2px solid var(--brass);margin-bottom:6px}
+.bsr{display:flex;justify-content:space-between;padding:8px 12px;border-radius:8px;font-size:24px;cursor:default;transition:background .2s}
+.bsr:hover,.bsr.sel{background:rgba(14,124,140,.2)}
+.bsr span:last-child{font-family:var(--mono)}
+.bsr.tot{font-weight:700;border-top:1px solid var(--ink);margin-top:6px}
+.bsr.eq{background:rgba(47,158,122,.2);font-weight:700}
+.tip{min-height:84px;margin-top:20px;padding:16px 22px;border-left:5px solid var(--brass);background:rgba(14,124,140,.12);font-size:23px;border-radius:0 10px 10px 0}
+.check{font-family:var(--mono);font-size:19px;padding:8px 16px;border-radius:99px;background:rgba(47,158,122,.25);color:#2f5a49}
+/* sim + stress */
+.ctl{display:flex;align-items:center;gap:22px;margin:10px 0;font-size:22px}
+.ctl label{width:340px;font-family:var(--mono);font-size:17px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.ctl output{width:130px;font-family:var(--mono);font-size:26px;color:var(--brassl)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:420px;height:6px;background:rgba(234,246,247,.25);border-radius:6px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--brass);border:4px solid var(--ink);box-shadow:0 0 0 2px var(--brassl);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--brass);border:4px solid var(--ink);cursor:pointer}
+.kpi{padding:20px 26px;border-radius:14px;background:var(--ink2);border:1px solid var(--linel)}
+.kpi .l{font-family:var(--mono);font-size:15px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.kpi .v{font-family:var(--serif);font-size:60px;line-height:1.1;margin-top:4px;transition:color .3s}
+.kpi .s{font-family:var(--mono);font-size:16px;opacity:.65}
+.verdict{font-family:var(--serif);font-size:46px;padding:14px 34px;border-radius:14px;border:2px solid currentColor;text-align:center;transition:color .3s}
+.tier{display:grid;grid-template-columns:230px 1fr 110px;gap:16px;align-items:center;margin:14px 0;font-size:22px}
+.tier .tr{height:40px;border-radius:8px;background:rgba(234,246,247,.1);overflow:hidden;position:relative}
+.tier .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--sage);transition:width .9s ease}
+.tier .tr u{position:absolute;left:0;top:0;bottom:0;background:var(--brass);transition:width .9s ease;text-decoration:none}
+.tier .tr i.out{background:var(--terra)}
+.tier .v{font-family:var(--mono);text-align:right}
+.feed{list-style:none;font-size:21px}
+.feed li{padding:10px 14px;margin-bottom:8px;border-left:4px solid var(--brass);background:rgba(234,246,247,.07);border-radius:0 8px 8px 0;animation:rise .5s both}
+.feed li.bd{border-color:var(--terra)}
+.feed li b{font-family:var(--mono);font-weight:400;color:var(--brassl);margin-right:10px}
+/* timeline */
+.tl{position:relative;height:200px;margin:20px 0 10px}
+.tl .ln{position:absolute;left:0;right:0;top:92px;height:3px;background:var(--brass)}
+.tl .ev{position:absolute;width:250px;transform:translateX(-50%);text-align:center;font-size:20px;line-height:1.25}
+.tl .ev.up{top:0}.tl .ev.dn{top:112px}
+.tl .ev .y{font-family:var(--mono);color:var(--brass);font-size:19px;display:block}
+.tl .ev::after{content:"";position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);border:3px solid var(--brass)}
+.tl .ev.up::after{top:84px}.tl .ev.dn::after{top:-28px}
+.tl .ev.r::after{background:var(--terra)}
+/* overlays */
+#hud{position:absolute;left:0;right:0;top:0;height:6px;background:rgba(234,246,247,.1);z-index:50}
+#hud i{display:block;height:100%;width:0;background:var(--brass);transition:width .4s}
+#pres{position:absolute;left:0;right:0;bottom:0;background:rgba(5,9,15,.96);color:var(--cream);z-index:60;padding:22px 40px;display:none;border-top:2px solid var(--brass);font-size:23px;line-height:1.4}
+#pres.on{display:grid;grid-template-columns:230px 1fr 360px;gap:36px;align-items:start}
+#pres .clk{font-family:var(--mono);font-size:54px;color:var(--brassl)}
+#pres .pc{font-family:var(--mono);font-size:19px;margin-top:4px}
+#pres .nt{max-height:230px;overflow:auto;font-size:22px;line-height:1.38}
+#pres .nx{font-family:var(--mono);font-size:17px;opacity:.75}
+#ov{position:absolute;inset:0;background:rgba(7,14,24,.97);z-index:70;display:none;padding:60px 90px;overflow:auto}
+#ov.on{display:block}
+#ov h3{font-family:var(--serif);font-size:48px;color:var(--cream);font-weight:500;margin-bottom:30px}
+#ov .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#ov button{text-align:left;padding:20px 24px;border-radius:12px;border:1px solid var(--linel);background:var(--ink2);color:var(--cream);font-size:24px;cursor:pointer;font-family:var(--sans)}
+#ov button small{display:block;font-family:var(--mono);color:var(--brassl);font-size:16px;letter-spacing:.14em;margin-bottom:6px}
+#ov button:hover{border-color:var(--brass)}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  #stage{position:static;transform:none!important;width:1920px;height:auto;overflow:visible}
+  .slide{display:block!important;position:relative;width:1920px;height:1080px;page-break-after:always;break-after:page}
+  .rise{opacity:1!important;animation:none!important}
+  #hud,#pres,#ov{display:none!important}
+}
+
+.slide.active:not(.hero){display:flex;flex-direction:column}
+.slide .fb{margin-top:auto!important;padding-top:30px}.slide .lb{margin-bottom:auto!important}
+
+/* ===== Haven v2: calm glass ===== */
+#stage{background:#071F27}
+.slide.light{background:radial-gradient(900px 640px at 96% -6%,rgba(94,211,201,.38),transparent 62%),radial-gradient(900px 720px at -6% 108%,rgba(140,190,240,.38),transparent 62%),linear-gradient(160deg,#F5FAFB,#E6F1F3);color:var(--ink)}
+.slide.dark{background:radial-gradient(1000px 700px at 92% -12%,rgba(94,211,201,.30),transparent 60%),radial-gradient(900px 700px at -4% 112%,rgba(50,120,210,.28),transparent 60%),#071F27;color:var(--cream)}
+.slide.light::before,.slide.dark::before{content:none}
+h1,h2{font-weight:700;letter-spacing:-.03em}
+h2{font-size:62px}
+h2 em{font-style:normal;color:var(--brass)}
+.dark h2 em,.hero h1 em{font-style:normal;color:var(--brassl)}
+.hero h1{font-size:108px;line-height:1.0}
+.card{background:rgba(255,255,255,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);border-radius:24px;box-shadow:0 22px 44px -26px rgba(10,70,90,.38)}
+.dark .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.card h3{font-weight:700}
+.big{font-weight:700;letter-spacing:-.03em}
+.btn{border-radius:99px}.btn.solid{background:linear-gradient(135deg,#5ED3C9,#2BB3C0);color:#06323A;border:0}
+.seg{border-radius:99px}.seg button.on{background:linear-gradient(135deg,#5ED3C9,#2BB3C0);color:#06323A}
+.pill,.check{border-radius:99px}
+.hb .tr i,.bar{background:linear-gradient(90deg,#0E7C8C,#2BB3C0)}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px}
+.tier .tr{border-radius:99px}.tier .tr i{background:#2F9E7A}.tier .tr u{background:#5ED3C9}
+.tabs button.on,.seg button.on{color:#06323A}
+.tip{border-radius:0 16px 16px 0;background:rgba(14,124,140,.12);border-left-color:#0E7C8C}
+.bsr{border-radius:12px}.bsr:hover,.bsr.sel{background:rgba(14,124,140,.14)}
+.phone{background:#0b1a20;box-shadow:0 40px 80px -30px rgba(5,40,55,.6),0 0 0 2px #30586a}
+.screen{background:linear-gradient(170deg,#F5FAFB,#DDEEF1)}
+.scr .box{border-radius:18px;background:rgba(255,255,255,.85)}
+.scr .badge{background:rgba(47,158,122,.16);color:#1f6e55}
+.scr .meter i{background:#2F9E7A}
+.scr .go{background:linear-gradient(135deg,#0E7C8C,#2BB3C0);color:#fff;border-radius:99px}
+.bub{padding:12px 16px;border-radius:18px;margin:8px 0;max-width:88%;font-size:18px;line-height:1.3}
+.bub.me{background:#0A2A33;color:#EEF5F6;margin-left:auto;border-bottom-right-radius:6px}
+.bub.mt{background:#fff;border:1px solid rgba(10,42,51,.12);border-bottom-left-radius:6px}
+.chipb{display:inline-block;font-family:var(--mono);font-size:14px;padding:8px 14px;border-radius:99px;border:1px solid #0E7C8C;color:#0E7C8C;margin:4px 6px 0 0}
+.chipb.f{background:#0E7C8C;color:#fff}
+.mentor{width:560px;padding:30px 32px;border-radius:32px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(24px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6);position:relative}
+.mentor .hd{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:600;margin-bottom:10px}
+.mentor .av{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff5ee,#2BB3C0 60%,#0E7C8C);box-shadow:0 0 30px rgba(94,211,201,.7)}
+.mentor .bub.me{background:rgba(255,255,255,.18);color:#EEF5F6}
+.mentor .bub.mt{background:rgba(94,211,201,.18);border:1px solid rgba(94,211,201,.4);color:#EEF5F6;font-size:22px}
+.mentor .bub{font-size:22px}
+.mentor .chipb{border-color:#5ED3C9;color:#5ED3C9}.mentor .chipb.f{background:#5ED3C9;color:#06323A}
+.floatc{position:absolute;padding:12px 20px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);font-family:var(--mono);font-size:18px;letter-spacing:.05em}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.floatc{animation:drift 6s ease-in-out infinite}
+.tl .ev::after{background:#fff}
+.tl .ln{background:linear-gradient(90deg,#0E7C8C,#5ED3C9)}
+.check{white-space:nowrap}
+h2{max-width:1700px}
+
+/* ===== Punch #1: hero Mentor ===== */
+.hero-body{grid-template-columns:1fr 740px;gap:64px}
+.mwrap{position:relative;margin-top:6px}
+.mentor{width:740px;padding:34px 38px 26px;border-radius:36px}
+.mentor .hd{font-size:30px;font-weight:700;gap:18px;margin-bottom:18px;line-height:1.15}
+.mentor .hd .live{font-family:var(--mono);font-size:18px;font-weight:400;letter-spacing:.04em;color:#8FD9BF;margin-top:4px}
+.mentor .av{width:62px;height:62px;flex:none}
+.mentor.thinking .av{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 24px rgba(94,211,201,.55)}50%{box-shadow:0 0 52px rgba(94,211,201,.95)}}
+.mentor .bub{font-size:27px;line-height:1.36;padding:16px 22px;border-radius:24px;margin:12px 0}
+.mentor .bub.me{max-width:78%;border-bottom-right-radius:8px}
+.mentor .bub.mt{font-size:27px;max-width:94%;border-bottom-left-radius:8px}
+.mentor .ans{position:relative}
+.mentor .ans .typed{position:absolute;left:22px;right:22px;top:16px}
+.mentor .ans .ghost{visibility:hidden}
+.mentor:not(.play) .ans .ghost{visibility:visible}
+.mentor:not(.play) .ans .typed{display:none}
+.mentor .mchips{margin-top:4px}
+.mentor .chipb{font-size:19px;padding:10px 20px;margin:6px 10px 0 0;transition:transform .2s,box-shadow .3s}
+.mentor .chipb.tap{transform:scale(.94);box-shadow:0 0 0 8px rgba(94,211,201,.25)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.sides>div{padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:20px;line-height:1.3}
+.sides>div:first-child{border-color:rgba(94,211,201,.6);background:rgba(94,211,201,.12)}
+.sides b{display:block;font-size:22px;margin-bottom:4px}
+.sides span{opacity:.85}
+.mnote{font-family:var(--mono);font-size:18px;letter-spacing:.08em;opacity:.55;margin-top:18px}
+.dots{display:inline-flex;gap:8px;padding:6px 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:#bff5ee;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.mentor.play [data-m]{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.mentor.play [data-m].in{opacity:1;transform:none}
+.floatc{font-size:20px;padding:12px 22px}
+.hero [data-go]{cursor:pointer}
+@media print{.mentor [data-m]{opacity:1!important;transform:none!important}.mentor .ans .ghost{visibility:visible!important}.mentor .ans .typed{display:none!important}}
+
+/* ===== Punch #2: 18px floor + fuller slides ===== */
+.card .tag,table.t th,.kpi .l,.kpi .s,.seg button,.ctl label,.bs h3{font-size:18px}
+.tabs button{font-size:18px;padding:10px 12px;letter-spacing:.04em}
+.hv{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:18px;background:rgba(14,124,140,.08);border:1px solid rgba(14,124,140,.2);font-size:22px;line-height:1.32}
+.hv i{flex:none;width:26px;height:26px;margin-top:2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff5ee,#2BB3C0 60%,#0E7C8C)}
+.cont .card{padding:20px 26px}
+.cont .cv{font-family:var(--serif);font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1.1;margin:2px 0 4px}
+.cont .cs{font-size:20px;opacity:.75}
+.lmt{margin:12px 0}
+.lmt .lh{display:flex;justify-content:space-between;font-size:23px}
+.ltr{position:relative;height:22px;border-radius:99px;background:rgba(10,42,51,.08);margin-top:6px}
+.ltr i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2F9E7A,#5ED3C9);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.ltr s{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;border-radius:2px;background:#E5604D}
+.rwa{display:flex;align-items:stretch;gap:12px}
+.rwa>div{flex:1;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.95);box-shadow:0 14px 30px -24px rgba(10,70,90,.4)}
+.rwa>div.tot{flex:1.6;background:#0A2A33;color:#EAF6F7;border-color:#0A2A33}
+.rwa span{display:block;font-size:19px;opacity:.75}
+.rwa b{display:block;font-size:24px;margin:2px 0}
+.rwa small{font-size:18px;color:#0E7C8C}
+.rwa .tot small{color:#5ED3C9}
+.rwa em{align-self:center;font-style:normal;font-family:var(--mono);font-size:26px;color:#0E7C8C}
+.resp{margin-top:26px;padding:20px 24px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.resp .rh{font-family:var(--mono);font-size:18px;letter-spacing:.14em;color:var(--brassl);margin-bottom:10px}
+.resp .grid>div{font-size:21px;line-height:1.35;padding-left:16px;border-left:3px solid #2BB3C0}
+.resp b{display:block;font-family:var(--mono);font-weight:500;font-size:18px;letter-spacing:.08em;color:#8FD9BF;margin-bottom:4px}
+.tl{height:250px}.tl .ln{top:112px}
+.tl .ev{width:300px;font-size:23px}.tl .ev .y{font-size:21px}
+.tl .ev.dn{top:138px}.tl .ev.up::after{top:104px}.tl .ev.dn::after{top:-34px}
+
+/* ===== Punch #3: bank-run slide ===== */
+.feed li.ph{animation:none;opacity:.6;background:rgba(234,246,247,.04);border-left-style:dashed}
+.feed li.ph.cue{opacity:1;border-left:4px solid #5ED3C9;background:rgba(94,211,201,.12);color:#EAF6F7}
+#runbtn.idle{animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{box-shadow:0 0 0 0 rgba(94,211,201,.55)}50%{box-shadow:0 0 0 12px rgba(94,211,201,0)}}
+#runcmp table.t{font-size:22px}
+#runcmp table.t th{color:var(--brassl);border-bottom-color:rgba(94,211,201,.6)}
+#runcmp tr.cur td{background:rgba(94,211,201,.1)}
+#runcmp td.ok,#runcmp b.ok{color:#8FD9BF}#runcmp td.bad,#runcmp b.bad{color:#F08A7A}
+#runfeed{height:452px;overflow:hidden}
+
+/* ===== Punch #4: transitions, glow ===== */
+/* cross-fade: the incoming slide fades and lifts in on top of the outgoing one */
+.slide.active{z-index:2;animation:slideIn .6s cubic-bezier(.2,.7,.2,1) both}
+.slide.out{display:block;z-index:1;pointer-events:none}
+.slide.out>*{animation:kidsOut .22s ease forwards}
+.slide.out:not(.hero){display:flex;flex-direction:column}
+.slide.out .rise{opacity:1}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes kidsOut{to{opacity:0;transform:translateY(-6px)}}
+/* soft moving glow on dark slides (the stage clips the oversize layer) */
+.slide.dark::before{content:"";position:absolute;inset:-18%;pointer-events:none;
+  background:radial-gradient(38% 34% at 72% 22%,rgba(94,211,201,.20),transparent 70%),radial-gradient(34% 30% at 24% 78%,rgba(70,140,230,.18),transparent 70%);
+  animation:glow 22s ease-in-out infinite alternate}
+@keyframes glow{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-5%,4%) scale(1.06)}100%{transform:translate(4%,-3%) scale(1.02)}}
+@media (prefers-reduced-motion: reduce){.slide.active,.slide.out>*,.slide.dark::before{animation:none}.slide.out{display:none!important}}
+@media print{.slide.dark::before{animation:none}}
+
+/* ===== Punch #5: Close as the funding ask ===== */
+#closechk .ask{cursor:pointer;padding:24px 30px 20px;transition:transform .25s,border-color .25s}
+#closechk .ask:hover{border-color:rgba(94,211,201,.7);background:rgba(94,211,201,.10)}
+.ask .ah{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.ask .ah .tag{font-size:22px;margin:0}
+.ask .av{font-family:var(--serif);font-size:44px;font-weight:700;letter-spacing:-.02em}
+.ask .av.ok{color:#8FD9BF}.ask .av.bad{color:#F08A7A}
+.ask .ar{display:grid;grid-template-columns:1fr auto 38px;align-items:center;gap:14px;padding:13px 0;border-top:1px solid rgba(255,255,255,.12)}
+.ask .al{font-size:23px;line-height:1.2}
+.ask .ag{font-family:var(--mono);font-size:18px;opacity:.62;margin-top:3px}
+.ask .ax{font-family:var(--serif);font-size:32px;font-weight:600;white-space:nowrap}
+.ask .ar i{font-style:normal;font-size:22px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.ask .ar i.ok{background:rgba(143,217,191,.16);color:#8FD9BF}.ask .ar i.bad{background:rgba(240,138,122,.18);color:#F08A7A}
+.ask .ar i.tg{background:rgba(255,255,255,.08);color:var(--brassl)}
+.ask .ae{font-family:var(--mono);font-size:18px;letter-spacing:.06em;color:var(--brassl);margin-top:10px;opacity:.85}
+.askbar{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:28px 36px;border-radius:18px;
+  background:linear-gradient(120deg,rgba(94,211,201,.16),rgba(50,120,210,.14));border:1px solid rgba(94,211,201,.35);margin-bottom:34px}
+.askbar .tag{font-family:var(--mono);font-size:19px;letter-spacing:.2em;text-transform:uppercase;color:var(--brassl);margin-bottom:8px}
+.askbar .aq{font-size:30px;line-height:1.3}.askbar .aq b{color:var(--brassl);font-weight:600}
+.askbar .am{font-family:var(--mono);font-size:18px;opacity:.65;margin-top:8px}
+.askbar .acta{text-align:right}
+.askbar .pq{font-size:27px;font-weight:600;margin-bottom:14px}.askbar .pq em{font-style:normal;color:var(--brassl)}
+.btn.fund{font-size:22px;padding:18px 40px;border-radius:99px;animation:pulse 3.2s ease-in-out infinite}
+
+/* ===== Punch #6: presenter window ===== */
+body.presenter{background:#050B12;overflow:hidden}
+body.presenter #stage{left:0;top:0;transform-origin:0 0;border-radius:6px;box-shadow:0 0 0 1px rgba(94,211,201,.35)}
+body.presenter #hud,body.presenter #pres{display:none!important}
+#pv{position:fixed;inset:0;display:grid;grid-template-columns:1fr 31%;gap:28px;padding:22px 28px;color:#EAF6F7;font-family:var(--sans);pointer-events:none}
+#pv>.pvr{pointer-events:auto}.pvl{display:grid;grid-template-rows:62% 1fr;gap:18px;min-height:0;pointer-events:none}
+.pvcur{position:relative;pointer-events:none}
+.pvlab{font-family:var(--mono);font-size:14px;letter-spacing:.14em;color:#8FE3DA;margin-bottom:10px}
+.pvnotes{pointer-events:auto;overflow:auto;font-size:clamp(17px,1.5vw,24px);line-height:1.45;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px 22px}
+.pvr{display:flex;flex-direction:column;min-width:0}
+.pvclk{font-family:var(--mono);font-size:clamp(44px,5vw,84px);color:#8FE3DA;line-height:1}
+.pvpace{font-family:var(--mono);font-size:16px;margin:8px 0 12px}
+.pvbar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);margin-bottom:22px;overflow:hidden}.pvbar i{display:block;height:100%;background:linear-gradient(90deg,#2F9E7A,#5ED3C9);width:0}
+.pvnext{position:relative;overflow:hidden;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:#0A1A22}
+.pvthumb{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+.pvthumb .slide .rise{opacity:1;animation:none}.pvthumb .slide{animation:none}
+.pvnt{font-size:18px;margin-top:8px;opacity:.85}
+.pvbtns{display:flex;gap:10px;margin-top:auto;padding-top:18px}
+.pvbtns button{flex:1;font-family:var(--mono);font-size:15px;padding:12px 8px;border-radius:10px;border:1px solid rgba(94,211,201,.5);background:rgba(94,211,201,.1);color:#EAF6F7;cursor:pointer}
+.pvbtns button:hover{background:rgba(94,211,201,.22)}
+.pvhint{font-family:var(--mono);font-size:12px;opacity:.5;margin-top:12px;line-height:1.5}
+.pvlist{font-size:16px;line-height:1.3}.pvlist div{display:grid;grid-template-columns:58px 1fr auto;gap:8px;padding:6px 8px;border-radius:8px;opacity:.7}
+.pvlist div.on{background:rgba(94,211,201,.14);opacity:1;color:#8FE3DA}.pvlist span,.pvlist em{font-family:var(--mono);font-style:normal;font-size:14px;opacity:.8}
+
+/* ===== Punch #8: Q&A backup ===== */
+.qalinks{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px}
+.qalinks .mono{font-size:19px;letter-spacing:.12em;color:var(--brass);margin-right:6px}
+.qalinks .btn{font-size:18px;padding:12px 20px;border-radius:99px}
+table.t td.ok{color:#1F8A6A;font-weight:600}table.t td.bad{color:#C8523F;font-weight:600}
+
+/* two-line headlines: each half on its own line, never re-wrapped */
+h1.two>span,h1.two>em,h2.two>span,h2.two>em{display:block;white-space:nowrap}
+.hero h1.two{font-size:90px;line-height:1.02}
+.byline{font-size:21px;letter-spacing:.01em;opacity:.78;margin-top:30px;padding-left:14px;border-left:2px solid var(--brassl)}
+.askbar .byline{margin-top:16px;border:0;padding:0;font-size:19px}
+.hero .hero-body .eyebrow{margin-bottom:30px}
+
+</style></head><body>
+<div id="stage"><div id="hud"><i></i></div>
+<!-- 1 HERO / IDENTITY -->
+<section class="slide dark hero" data-sec="60" data-title="Identity and mission" data-topic="01" data-nofoot
+ data-notes="Hi, I'm the founder and CEO of Haven Bank. Haven is a digital bank for young professionals starting out with money: first real paycheck, first job, first apartment, first student-loan payment. Banks exist for them, but nobody explains the decisions. Fees hide in fine print, credit is confusing, and banks sell products, not guidance. Our mission: manage your money, minus the stress. Accounts and credit, plus a mentor that explains every decision, on a safe balance sheet with {equity} of equity. Every number you'll see comes from one model, and later you can try to break it.">
+  <div class="nav rise">
+    <div class="brand"><svg width="44" height="44" viewBox="0 0 46 46"><path d="M8 38 V22 a15 15 0 0 1 30 0 V38" fill="none" stroke="#5ED3C9" stroke-width="3.5" stroke-linecap="round"/><circle cx="23" cy="26" r="5" fill="#5ED3C9"/></svg>Haven</div>
+    <a>Checking</a><a>Savings</a><a>Credit</a><a>Mentor</a><a>Safety Center</a>
+    <span class="btn solid">Open an account</span>
+  </div>
+  <div class="hero-body">
+    <div>
+      <div class="eyebrow rise" style="--d:1">01 · Identity and mission · Miami, Florida</div>
+      <h1 class="rise two" style="--d:2"><span>Manage your money,</span> <em>minus the stress.</em></h1>
+      <p class="sub rise" style="--d:3">The calm bank for your first real paycheck. Accounts, credit and a mentor that explains every decision, on a very safe balance sheet.</p>
+      <div class="rise" style="--d:4;display:flex;gap:18px"><span class="btn solid" data-go="6">See the numbers</span><span class="btn" data-go="13">Try to break the bank</span></div>
+      <div class="byline rise" style="--d:5">Nicole Camello, Founder &amp; CEO</div>
+    </div>
+    <div class="rise mwrap" style="--d:3">
+      <div class="mentor" id="mentor">
+        <div class="hd"><div class="av"></div><div>Haven Mentor<div class="live">● Online · explains, never decides</div></div></div>
+        <div class="bub me" data-m="1">Should I refinance my student loans?</div>
+        <div class="bub mt ans" data-m="2"><span class="ghost">Probably yes: about <b>$41 a month</b> saved. One catch: you'd lose federal loan protections. Want to see both sides?</span><span class="typed"></span></div>
+        <div class="mchips" data-m="3"><span class="chipb f">Show me both</span><span class="chipb">Not now</span></div>
+        <div class="sides" data-m="4">
+          <div><b>Refinance with Haven</b><span>Save $41 a month<br>Fixed rate, <span data-v="refiTerm"></span>-year term</span></div>
+          <div><b>Keep federal loans</b><span>Income-driven plans<br>Forgiveness options</span></div>
+        </div>
+        <div class="mnote">MOCK-UP · A HUMAN REVIEWS EVERY CREDIT DECISION</div>
+      </div>
+      <div class="floatc" style="right:-26px;top:-34px"><span data-v="insured"></span> insured</div>
+      <div class="floatc" style="left:-56px;top:-34px;animation-delay:-3s">CET1 <span data-v="cet1"></span></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="card rise" style="--d:5"><div class="tag">What we are</div>A digital bank for young professionals. No branches, no hidden fees.</div>
+    <div class="card rise" style="--d:6"><div class="tag">The problem</div>Money decisions are confusing and no bank explains them.</div>
+    <div class="card rise" style="--d:7"><div class="tag">The promise</div>Accounts, credit and a mentor, backed by <span data-v="equity"></span> of capital.</div>
+  </div>
+</section>
+
+<!-- 2 CUSTOMERS -->
+<section class="slide light" data-sec="50" data-title="Target customers" data-topic="02"
+ data-notes="Our customer is the young professional, roughly twenty-two to thirty-five, earning their first real paychecks. Meet three: Jordan, twenty-four, first job, thin credit file, who needs a credit-builder card and automatic saving. Priya, twenty-eight, thirty-eight thousand dollars of student debt and a growing salary, who needs a refinance and a payoff plan. And Sam, twenty-seven, saving for a first apartment. Why this segment: they're underserved by banks that sell products instead of guidance, they grow into bigger products as incomes rise, and their deposits are small and mostly insured, which makes us safer.">
+  <div class="eyebrow rise">02 · Target customers</div>
+  <h2 class="rise two s2h" style="--d:1"><span>Your first paycheck comes with no instructions.</span> <em>We make it calm.</em></h2>
+  <div class="grid g3" style="margin-top:46px">
+    <div class="card persona rise" style="--d:2"><div class="av">J</div><h3>Jordan, 24</h3><div class="small" style="margin-bottom:12px">First job, thin credit file</div>
+      <div class="kv"><span>Income</span><span>$58K</span></div><div class="kv"><span>Balance</span><span>$6K</span></div><div class="kv"><span>Needs</span><span>Credit-builder, saving</span></div><div class="hv"><i></i>“Pay this card in full each month and your score builds with no interest.”</div></div>
+    <div class="card persona rise" style="--d:3"><div class="av">P</div><h3>Priya, 28</h3><div class="small" style="margin-bottom:12px">Growing salary, student debt</div>
+      <div class="kv"><span>Income</span><span>$92K</span></div><div class="kv"><span>Student debt</span><span>$38K</span></div><div class="kv"><span>Needs</span><span>Refinance, payoff plan</span></div><div class="hv"><i></i>“Refinancing saves about $41 a month. Here’s what you’d give up.”</div></div>
+    <div class="card persona rise" style="--d:4"><div class="av">S</div><h3>Sam, 27</h3><div class="small" style="margin-bottom:12px">Saving for a first apartment</div>
+      <div class="kv"><span>Income</span><span>$65K</span></div><div class="kv"><span>Goal</span><span>$8K deposit</span></div><div class="kv"><span>Needs</span><span>Goal buckets, small loan</span></div><div class="hv"><i></i>“At $400 a month you reach your $8K deposit in 20 months.”</div></div>
+  </div>
+  <div class="grid g3" style="margin-top:34px;font-size:25px">
+    <div class="rise" style="--d:5"><span class="mono" style="color:var(--brass)">UNDERSERVED</span><br>Banks sell products. Few explain the decision.</div>
+    <div class="rise" style="--d:6"><span class="mono" style="color:var(--brass)">GROWS WITH US</span><br>Incomes rise, so balances and borrowing needs grow.</div>
+    <div class="rise" style="--d:7"><span class="mono" style="color:var(--brass)">SAFE FUNDING</span><br>Small balances mean deposits are mostly insured.</div>
+  </div>
+</section>
+
+<!-- 3 MARKETING -->
+<section class="slide light" data-sec="40" data-title="Marketing and acquisition" data-topic="03"
+ data-notes="We reach young professionals where they already are: friends, employers, alumni networks and social content. Year-one marketing is {mktBudget}: {mkt0} referrals and community, {mkt2} employer and alumni partnerships, {mkt1} social and creator content, and {mkt3} city events and campuses. That targets {customers} customers at about {cac} each. They stay because the mentor and the Safety Center earn trust, and our twelve-month retention goal is {retention}.">
+  <div class="eyebrow rise">03 · Marketing and customer acquisition</div>
+  <h2 class="rise" style="--d:1">Win trust where young professionals <em>already listen.</em></h2>
+  <div class="grid" style="grid-template-columns:1.25fr .75fr;gap:56px;margin-top:40px">
+    <div class="rise" style="--d:2"><div class="mono small" style="margin-bottom:6px">YEAR-1 BUDGET: <span data-v="mktBudget"></span></div><div id="mktbars"></div></div>
+    <div class="grid" style="gap:20px">
+      <div class="card rise" style="--d:3"><div class="tag">Customers</div><div class="big" data-cv="customers" data-fmt="int">0</div></div>
+      <div class="card rise" style="--d:4"><div class="tag">Blended cost per customer</div><div class="big">$<span data-cv="cac" data-fmt="int">0</span></div></div>
+      <div class="card rise" style="--d:5"><div class="tag">12-month retention goal</div><div class="big"><span data-cv="retention" data-fmt="int">0</span>%</div></div>
+    </div>
+  </div>
+  <p class="lead rise" style="--d:6;margin-top:30px">Why they stay: <b>a mentor that explains, no hidden fees</b>, and our capital shown live in the app.</p>
+</section>
+
+<!-- 4 PRODUCTS -->
+<section class="slide light" data-sec="75" data-title="Products and revenue" data-topic="04"
+ data-notes="Here's the product. Deposits: no-fee everyday checking, savings with goal buckets, and insured CDs. Loans: student-loan refinancing, personal loans, and a credit-builder card. And the Mentor, which explains each decision before you make it. We earn about {niiShare} from net interest income and {feeShare} from fees, mainly card interchange. Tap through the app: home with goals, the mentor, credit, and a Safety Center that shows our real capital and liquidity.">
+  <div style="display:grid;grid-template-columns:1fr 440px;gap:60px">
+  <div>
+    <div class="eyebrow rise">04 · Products and revenue</div>
+    <h2 class="rise" style="--d:1">Accounts, credit and a <em>mentor</em> in one app.</h2>
+    <div class="grid g3" style="margin-top:34px;font-size:24px">
+      <div class="rise" style="--d:2"><div class="mono" style="color:var(--brass);font-size:18px;letter-spacing:.14em">DEPOSITS</div><ul class="tight"><li>No-fee everyday checking</li><li>Savings with goal buckets</li><li>Insured CDs</li></ul></div>
+      <div class="rise" style="--d:3"><div class="mono" style="color:var(--brass);font-size:18px;letter-spacing:.14em">LOANS</div><ul class="tight"><li>Student-loan refinancing</li><li>Personal loans</li><li>Credit-builder card</li></ul></div>
+      <div class="rise" style="--d:4"><div class="mono" style="color:var(--brass);font-size:18px;letter-spacing:.14em">MENTOR</div><ul class="tight"><li>Explains each decision</li><li>Cash-flow forecast</li><li>Human review on credit</li></ul></div>
+    </div>
+    <div class="rise" style="--d:5;margin-top:34px"><div class="mono small" style="margin-bottom:8px">HOW WE EARN (YEAR 1, $M)</div><div id="revsplit"></div></div>
+    <div class="rise" style="--d:6;margin-top:30px"><div class="mono small" style="margin-bottom:10px">PER CUSTOMER, YEAR 1</div><div class="grid g3 cont">
+      <div class="card"><div class="tag">Revenue</div><div class="cv" data-v="revPerCust"></div><div class="cs">Interest + fees</div></div>
+      <div class="card"><div class="tag">Cost to acquire</div><div class="cv" data-v="cac"></div><div class="cs">Paid back in <span data-v="paybackMo"></span> months</div></div>
+      <div class="card"><div class="tag">Cost to serve</div><div class="cv" data-v="opexPerCust"></div><div class="cs">Incl. marketing</div></div>
+    </div></div>
+  </div>
+  <div class="rise" style="--d:3">
+    <div class="phone"><div class="notch"></div><div class="screen">
+      <div class="scr on" data-s="0"><div class="small" style="opacity:.6">Good morning, Jordan</div><h4>Total balance</h4><div class="bal">$6,240</div>
+        <div class="box"><div class="row" style="border:0"><span>Everyday</span><b>$2,410</b></div><div class="row"><span>Emergency fund</span><b>$2,480</b></div><div class="meter"><i style="width:62%"></i></div><div class="small" style="font-size:14px;margin-top:4px">62% of your $4,000 goal</div><div class="row" style="border:0"><span>Apartment fund</span><b>$1,350</b></div></div>
+        <span class="badge">● <span data-v="insured"></span> OF DEPOSITS INSURED · MOCK-UP</span>
+        <div class="row" style="margin-top:12px"><span>Paycheck</span><b style="color:#1f6e55">+$1,820</b></div><div class="row"><span>Spotify</span><b>−$11.99</b></div><div class="row"><span>Round-up saved</span><b style="color:#1f6e55">+$3.20</b></div></div>
+      <div class="scr" data-s="1"><h4>Mentor</h4><div class="small" style="opacity:.6;font-size:14px;margin-bottom:6px">Payday is Friday</div>
+        <div class="bub mt">After rent and bills, you'll have about <b>$620</b> spare this month.</div>
+        <div class="bub mt">I'd move <b>$200</b> to your emergency fund. You're 62% of the way there.</div>
+        <div class="bub me">Why that much?</div>
+        <div class="bub mt">It keeps $420 free for fun and surprises. Based on your last 6 months.</div>
+        <span class="chipb f">Do it</span><span class="chipb">Adjust</span><div class="small" style="font-size:13px;margin-top:10px;opacity:.6">A person can review anything you question.</div></div>
+      <div class="scr" data-s="2"><h4>Credit</h4><div class="box"><div class="small" style="font-size:14px">STUDENT-LOAN REFINANCE ESTIMATE</div><div class="bal" style="font-size:40px;margin:4px 0">Save $41/mo</div><div class="small" style="font-size:14px">Heads up: you'd lose federal loan protections.</div></div>
+        <div class="step"><b>✓</b>Mentor review of your cash flow</div><div class="step"><b class="h">2</b>Credit officer review (human)</div><div class="step"><b class="h">3</b>Decision, with clear reasons</div><span class="go">SEE BOTH SIDES</span></div>
+      <div class="scr" data-s="3"><h4>Safety Center</h4><div class="small" style="opacity:.6;font-size:15px">Live from Haven's balance sheet</div>
+        <div class="box"><div class="row" style="border:0"><span>Capital (CET1)</span><b><span data-v="cet1"></span></b></div><div class="meter"><i data-mw="cet1Meter"></i></div><div class="small" style="font-size:13px">Required minimum <span data-v="cet1Req"></span></div></div>
+        <div class="box"><div class="row" style="border:0"><span>Liquid assets</span><b><span data-v="liquid"></span></b></div><div class="meter"><i data-mw="liquid"></i></div><div class="small" style="font-size:13px">Cash + securities / assets</div></div>
+        <div class="box"><div class="row" style="border:0"><span>Insured deposits</span><b><span data-v="insured"></span></b></div><div class="meter"><i data-mw="insured"></i></div></div></div>
+    </div></div>
+    <div class="tabs"><button class="on" data-t="0">Home</button><button data-t="1">Mentor</button><button data-t="2">Credit</button><button data-t="3">Safety</button></div>
+  </div></div>
+</section>
+
+<!-- 5 FUNDING -->
+<section class="slide light" data-sec="60" data-title="Funding and deposits" data-topic="05"
+ data-notes="Our funding is the opposite of Silicon Valley Bank. {customers} customers, average balance about {avgBal}, no depositor above {maxDepositor}. So {insured} is FDIC-insured; at SVB, {svbUnins} was uninsured. We pay market rates, not teaser rates, so deposits stay. And if they leave, we have backup: {repoCap} of repo on our bonds, {fhlb} from the FHLB and Fed, and brokered CDs capped at {brokeredCap}.">
+  <div class="eyebrow rise">05 · Funding and deposits</div>
+  <h2 class="rise" style="--d:1">Thousands of small, <em>insured</em> balances.</h2>
+  <div class="grid" style="grid-template-columns:.9fr 1.1fr;gap:70px;margin-top:30px;align-items:center">
+    <div class="rise" style="--d:2"><div id="depdonut"></div></div>
+    <div>
+      <div class="rise" style="--d:3"><div class="mono small" style="margin-bottom:8px">SHARE OF DEPOSITS NOT INSURED</div>
+        <div class="hb"><span>Haven</span><div class="tr"><i data-wv="unins" style="background:#2F9E7A"></i></div><span class="v"><span data-v="unins"></span></span></div>
+        <div class="hb"><span>SVB (2022)</span><div class="tr"><i data-wv="svbUnins" style="background:var(--terra)"></i></div><span class="v"><span data-v="svbUnins"></span></span></div></div>
+      <ul class="tight rise" style="--d:4;margin-top:20px;font-size:25px">
+        <li>Average balance <b><span data-v="avgBal"></span></b> · <span data-v="customers"></span> customers</li>
+        <li>No depositor above <b><span data-v="maxDepositor"></span></b> of deposits</li>
+        <li>Market-rate savings, <b>no teaser rates</b></li></ul>
+    </div>
+  </div>
+  <div class="rise" style="--d:5;margin-top:26px"><div class="mono small" style="margin-bottom:10px">BACKUP FUNDING, NOT USED ON DAY ONE</div><div class="grid g3 cont">
+    <div class="card"><div class="tag">Repo on securities</div><div class="cv" data-v="repoCap"></div><div class="cs"><span data-v="haircut"></span> haircut, same-day cash</div></div>
+    <div class="card"><div class="tag">FHLB and Fed discount window</div><div class="cv" data-v="fhlb"></div><div class="cs">Collateral ready, tested quarterly</div></div>
+    <div class="card"><div class="tag">Brokered CDs</div><div class="cv">≤ <span data-v="brokeredUsd"></span></div><div class="cs">Max <span data-v="brokeredCap"></span> of deposits</div></div>
+  </div></div>
+</section>
+
+<!-- 6 BALANCE SHEET -->
+<section class="slide light" data-sec="75" data-title="Starting balance sheet" data-topic="06"
+ data-notes="Here's the opening balance sheet, in millions. Assets of {assets}: {cash} in cash, {secs} in Treasuries and agencies, {loansGross} in loans less a {allowance} allowance, and {other} in other. Liabilities: {deposits} in deposits and {otherLiab} in other, plus {equity} of equity. It balances to the dollar. Equity is {lev} of assets, loans are {ltd} of deposits, and {liquid} of assets are cash and securities. Flip the toggle to see the same balance sheet after the stress test, which I'll show you later.">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="eyebrow rise">06 · Starting balance sheet ($ millions)</div><h2 class="rise two" style="--d:1"><span><span data-v="assets"></span> of assets.</span> <em><span data-v="equity"></span> of equity.</em></h2></div>
+    <div class="rise" style="--d:2;display:flex;gap:18px;align-items:center"><span class="check" id="bscheck">Assets = Liabilities + Equity ✓</span><div class="seg" id="bsseg"><button class="on" data-m="0">Day one</button><button data-m="1">After stress</button></div></div>
+  </div>
+  <div class="bs rise" style="--d:3;margin-top:30px"><div><h3>Assets</h3><div id="bsA"></div></div><div><h3>Liabilities and equity</h3><div id="bsL"></div></div></div>
+  <div class="tip rise" style="--d:4" id="bstip">Hover any line.</div>
+  <div class="grid g3 rise" style="--d:5;margin-top:18px;font-family:var(--mono);font-size:21px"><div>Leverage <b id="r1"></b></div><div>Loans / deposits <b id="r2"></b></div><div>Liquid assets <b id="r3"></b></div></div>
+</section>
+
+<!-- 7 LENDING -->
+<section class="slide light" data-sec="60" data-title="Lending and credit risk" data-topic="07"
+ data-notes="Our borrowers are young professionals with verified income. The loan book is {loansGross}: student-loan refinancing, personal loans, and the credit-builder card. These are private loans with no government guarantee, so we manage risk with hard limits and a big allowance: {allowPct} of loans, about {allowance}. Limits: no borrower above {maxBorrower}, no employer above {maxEmployer} of loans, refinancing under {refiCap} of the book, and unsecured loans under {unsecCap}. Cash-flow data from the app gives early warning, and a human credit officer reviews every denial.">
+  <div class="eyebrow rise">07 · Lending strategy and credit risk</div>
+  <h2 class="rise" style="--d:1">Verified income, <em>hard limits</em>, human review.</h2>
+  <div class="grid" style="grid-template-columns:1.2fr .8fr;gap:60px;margin-top:34px">
+    <div class="rise" style="--d:2"><div class="mono small" style="margin-bottom:6px">LOAN BOOK: <span data-v="loansGross"></span></div><div id="loanbars"></div>
+      <p class="small" style="margin-top:20px;font-size:23px;opacity:.8">No government guarantee, so we hold a <span data-v="allowPct"></span> allowance (<span data-v="allowance"></span>) and price for expected losses: card <span data-v="lossCard"></span>, personal <span data-v="lossPers"></span>, refi <span data-v="lossRefi"></span>.</p><div class="mono small" style="margin:24px 0 4px">LOAN MIX vs HARD LIMITS</div><div id="limbars"></div></div>
+    <div class="card rise" style="--d:3"><div class="tag">Hard limits</div>
+      <table class="t"><tr><td>Any one borrower</td><td class="n">≤ <span data-v="maxBorrower"></span></td></tr><tr><td>Any one employer</td><td class="n">≤ <span data-v="maxEmployer"></span></td></tr><tr><td>Student-loan refinancing</td><td class="n">≤ <span data-v="refiCap"></span></td></tr><tr><td>Unsecured loans</td><td class="n">≤ <span data-v="unsecCap"></span></td></tr><tr><td>Allowance for losses</td><td class="n"><span data-v="allowPct"></span></td></tr><tr><td>Denials reviewed by human</td><td class="n">100%</td></tr></table>
+      <div class="hv" style="margin-top:22px"><i></i>Early warning: the app sees a missed paycheck before a missed payment.</div></div>
+  </div>
+</section>
+
+<!-- 8 SECURITIES -->
+<section class="slide light" data-sec="60" data-title="Securities and interest-rate risk" data-topic="08"
+ data-notes="We hold {secs} of Treasuries and agency securities, short and laddered, duration about {dur} years. Every hundred basis points of higher rates cuts their value about {bondPer100}, so {shock} costs about {bondLoss}. For earnings, our loans are mostly fixed rate and savings deposits reprice fast, so rising rates squeeze income by about {niiPer100} per hundred basis points. Falling rates help. We manage that by keeping fixed loans short, funding them with CDs, and pricing new loans off our funding cost.">
+  <div class="eyebrow rise">08 · Securities and interest-rate risk</div>
+  <h2 class="rise" style="--d:1">Short bonds. <em>Rising rates</em> squeeze us a little.</h2>
+  <div class="grid" style="grid-template-columns:.8fr 1.2fr;gap:56px;margin-top:30px">
+    <div class="rise" style="--d:2"><table class="t"><tr><th>Holding</th><th class="n">$M</th></tr><tr><td>Treasuries</td><td class="n"><span data-v="ustN"></span></td></tr><tr><td>Agency MBS</td><td class="n"><span data-v="mbsN"></span></td></tr><tr><td>Agency debt</td><td class="n"><span data-v="agyN"></span></td></tr><tr><td><b>Total</b></td><td class="n"><b><span data-v="secsN"></span></b></td></tr></table>
+      <p class="small" style="margin-top:16px;font-size:22px">Duration ≈ <span data-v="dur"></span> years, laddered.<br>Fixed loans ≤ <span data-v="refiTerm"></span> years. Savings reprice fast (beta <span data-v="savBeta"></span>).</p></div>
+    <div class="rise" style="--d:3"><div class="mono small" style="margin-bottom:6px">RATE SHOCK EFFECT ($M, ESTIMATED)</div><div id="rateviz"></div></div>
+  </div>
+</section>
+
+<!-- 9 BANK RUN -->
+<section class="slide dark" data-sec="105" data-title="Liquidity and bank-run readiness" data-topic="09"
+ data-notes="Now the part everyone remembers from 2023. {liquid} of our assets are cash and bonds, and our liquidity coverage ratio is {lcr}, against a {lcrMin} rule. Watch a ten-day run in the headline scenario: rates up {shock}, a recession, and about {runPct} of deposits leaving. Cash goes first, then we borrow against Treasuries through repo, with no fire sale. We also message every customer in the app within hours, because runs are social. Now switch to an SVB-style bank: {svbUnins} uninsured, long bonds, no contingency. Same run, different ending.">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="eyebrow rise">09 · Liquidity and bank-run preparedness</div><h2 class="rise" style="--d:1">A ten-day run, <em>live.</em></h2></div>
+    <div class="rise" style="--d:2;display:flex;gap:16px;align-items:center"><div class="seg" id="runmode"><button class="on" data-m="atl">Haven</button><button data-m="svb">SVB-style bank</button></div><span class="btn solid" id="runbtn">▶ Start run</span></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr .9fr;gap:34px;margin-top:26px;align-items:start">
+    <div class="card rise" style="--d:3;padding:20px 24px"><div class="tag">Deposits remaining ($M)</div><div id="runchart"></div><div class="mono" id="runstat" style="font-size:20px;margin-top:6px">Day 0 · $0M out</div></div>
+    <div class="rise" style="--d:4"><div class="tag mono" style="color:var(--brassl);font-size:18px;letter-spacing:.14em;margin-bottom:8px">LIQUIDITY WATERFALL</div><div id="runtiers"></div>
+      <div class="grid g2" style="gap:16px;margin-top:16px"><div class="kpi"><div class="l">Equity (marked)</div><div class="v" id="runeq"></div></div><div class="kpi"><div class="l">LCR (regulatory)</div><div class="v" id="runlcr"></div><div class="s" id="runlcrs"></div></div></div></div>
+    <div class="rise" style="--d:5"><div class="tag mono" style="color:var(--brassl);font-size:18px;letter-spacing:.14em;margin-bottom:8px">PLAYBOOK</div><ul class="feed" id="runfeed"></ul></div>
+  </div>
+  <div class="rise" style="--d:6;margin-top:26px"><div class="tag mono" style="color:var(--brassl);font-size:18px;letter-spacing:.14em;margin-bottom:6px">WHY THE ENDINGS DIFFER · SAME SHOCK, SAME RUN</div><div id="runcmp"></div></div>
+</section>
+
+<!-- 10 CAPITAL -->
+<section class="slide light" data-sec="60" data-title="Capital, leverage and regulation" data-topic="10"
+ data-notes="Capital is the shock absorber. Our CET1 ratio is {cet1} against a {cet1Req} Basel III minimum plus buffer, and leverage is {lev} against {levReq}. The math is at the bottom: risk-weighted assets of {rwa}, mostly loans. No dividends for three years. From Basel III we take capital quality, buffers and the liquidity coverage ratio: ours is {lcr}. From Dodd-Frank we take stress testing, resolution planning and the CFPB's fair-lending rules. And because the 2018 rollback let SVB skip these rules, we don't treat the legal minimum as our standard.">
+  <div class="eyebrow rise">10 · Capital, leverage and regulation</div>
+  <h2 class="rise" style="--d:1">Capital <em>far above</em> every line.</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:56px;margin-top:30px">
+    <div class="rise" style="--d:2"><div class="mono small" style="margin-bottom:10px">HAVEN vs REGULATORY REQUIREMENT</div><div id="capviz"></div></div>
+    <div class="grid g2" style="gap:22px;font-size:23px">
+      <div class="card rise" style="--d:3"><div class="tag">Basel III</div><ul class="tight"><li>High-quality capital (CET1)</li><li>2.5% buffer</li><li>Leverage backstop</li><li>LCR <span data-v="lcr"></span>, rule <span data-v="lcrMin"></span></li></ul></div>
+      <div class="card rise" style="--d:4"><div class="tag">Dodd-Frank</div><ul class="tight"><li>Our own stress tests</li><li>CFPB: fair lending</li><li>Resolution plan</li><li>2018: thresholds raised</li></ul></div>
+    </div>
+  </div>
+  <div class="rise" style="--d:5;margin-top:22px"><div class="mono small" style="margin-bottom:10px">HOW CET1 IS CALCULATED ($M)</div><div id="rwaviz"></div></div>
+  <p class="lead rise" style="--d:6;font-size:25px">No dividends for three years. New banks also need a charter, FDIC approval and extra early capital.</p>
+</section>
+
+<!-- 11 TECH -->
+<section class="slide light" data-sec="45" data-title="Technology and operations" data-topic="11"
+ data-notes="The Mentor is the product, so we're careful about it. A cloud core from a vendor, a mobile-first app, and fast payment rails. The AI mentor explains, forecasts and supports, but it never makes a credit decision: a human reviews every denial and we test outcomes for fair-lending bias. The risks are cyberattack, vendor failure, mentor errors and model bias. After the 2024 collapse of the fintech middleman Synapse, we own our ledger directly and test recovery every quarter.">
+  <div class="eyebrow rise">11 · Technology and operations</div>
+  <h2 class="rise" style="--d:1">A mentor you can trust, because <em>people stay in the loop.</em></h2>
+  <div class="grid" style="grid-template-columns:1.15fr .85fr;gap:50px;margin-top:20px">
+    <div class="rise" style="--d:2"><div id="archviz"></div></div>
+    <div class="rise" style="--d:3"><table class="t" style="font-size:22px"><tr><th>Risk</th><th>Control</th></tr>
+      <tr><td>Cyberattack</td><td>MFA, encryption, drills</td></tr><tr><td>Vendor failure</td><td>Own the ledger, audits</td></tr><tr><td>Mentor gives bad advice</td><td>Explains, never decides credit</td></tr><tr><td>Bias in lending</td><td>Human review, fair-lending tests</td></tr><tr><td>Outage</td><td>Multi-region, quarterly test</td></tr></table></div>
+  </div>
+</section>
+
+<!-- 12 COMPETITION -->
+<section class="slide light" data-sec="60" data-title="Competition and profitability" data-topic="12"
+ data-notes="Competitors: neobanks like Chime and SoFi are app-first, big banks like Ally and Capital One lend but don't guide, and budgeting apps guide but can't lend. Haven does both. Year one: {nii} of net interest income plus {fees} of fees, minus {opex} of costs and {prov} of expected loan losses, leaves {pretax}. Break-even by design. Then we grow {growth2} and {growth3}, costs grow slower, and by year three we earn {net3}: a {roe3} return on equity, efficiency at {eff3}. No new capital needed: CET1 is still {cet13}.">
+  <div class="eyebrow rise">12 · Competition and profitability</div>
+  <h2 class="rise" style="--d:1">Apps guide. Banks lend. <em>Haven does both.</em></h2>
+  <div class="grid g2" style="gap:50px;margin-top:20px">
+    <div class="rise" style="--d:2"><div class="mono small">POSITIONING (ILLUSTRATIVE)</div><div id="posmap"></div></div>
+    <div class="rise" style="--d:3"><div class="mono small">YEAR-1 PATH TO PROFIT ($M)</div><div id="wfall"></div>
+      <div class="mono small" style="margin-top:4px">3-YEAR PATH · NET INCOME ($M) AND RETURN ON EQUITY</div><div id="path3"></div>
+      <div class="mono" style="font-size:18px;line-height:1.4;margin-top:2px">No new capital needed · year-3 CET1 <span data-v="cet13"></span> · leverage <span data-v="lev3"></span> (new-bank bar <span data-v="newBankLev"></span>)</div></div>
+  </div>
+</section>
+
+<!-- 13 STRESS -->
+<section class="slide dark" data-sec="75" data-title="Stress test" data-topic="13"
+ data-notes="Here's the stress test, and it's yours to break. The headline scenario: rates up {shock}, a recession that adds {creditPts} points of loan losses, and about {runPct} of deposits leaving in ten days. Our securities lose about {bondLoss}, loans lose about {sLoanLoss}, equity falls to about {sEquity}, CET1 stays at {sCet1}, and that counts every bond loss as if we sold, and cash plus borrowing covers the outflow {sCov}, with no forced sale. Now drag the sliders. Make it worse. Then flip to the SVB-style bank: {svbUnins} uninsured, {svbDur}-year duration, almost no liquidity. At the same shock it's insolvent before the run even starts.">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div class="eyebrow rise">13 · Stress test</div><h2 class="rise" style="--d:1">Rates up. Jobs lost. Deposits <em>leaving.</em></h2></div>
+    <div class="seg rise" style="--d:2" id="smode"><button class="on" data-m="atl">Haven</button><button data-m="svb">SVB-style bank</button></div>
+  </div>
+  <div class="grid" style="grid-template-columns:.95fr 1.05fr;gap:50px;margin-top:26px">
+    <div class="rise" style="--d:3">
+      <div class="ctl"><label>Rate shock</label><input type="range" id="sshock" min="0" max="400" step="25" value="300"><output id="oshock"></output></div>
+      <div class="ctl"><label>Extra loan losses</label><input type="range" id="scred" min="0" max="8" step="0.5" value="2"><output id="ocred"></output></div>
+      <div class="ctl"><label>Run intensity</label><input type="range" id="sint" min="0" max="100" step="1" value="68"><output id="oint"></output></div>
+      <div class="small" style="margin:4px 0 18px;font-size:18px;font-family:var(--mono)">Run intensity = % of uninsured deposits that leave. Insured leave at <span data-v="insRun"></span> of that rate.</div>
+      <div class="verdict" id="sverdict">SURVIVES</div>
+      <div id="stiers" style="margin-top:20px"></div>
+    </div>
+    <div>
+      <div class="grid g2" style="gap:20px">
+        <div class="kpi rise" style="--d:4"><div class="l">Total losses</div><div class="v" id="k1"></div><div class="s" id="k1s"></div></div>
+        <div class="kpi rise" style="--d:5"><div class="l">Equity after shock</div><div class="v" id="k2"></div><div class="s" id="k2s"></div></div>
+        <div class="kpi rise" style="--d:6"><div class="l">CET1 ratio</div><div class="v" id="k3"></div><div class="s">incl. bond losses · min <span data-v="cet1Req1"></span></div></div>
+        <div class="kpi rise" style="--d:7"><div class="l">Deposit outflow</div><div class="v" id="k4"></div><div class="s" id="k4s"></div></div>
+        <div class="kpi rise" style="--d:8"><div class="l">Leverage ratio</div><div class="v" id="k5"></div><div class="s">well-capitalized <span data-v="levReq1"></span></div></div>
+        <div class="kpi rise" style="--d:9"><div class="l">Run coverage</div><div class="v" id="k6"></div><div class="s">cash + borrowing ÷ outflow</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="resp rise" style="--d:10"><div class="rh">HAVEN’S RESPONSE PLAN</div><div class="grid g4" style="gap:18px">
+    <div><b>Hours 0–24</b>Borrow against Treasuries. No bond sales, no realized losses.</div>
+    <div><b>Days 1–2</b>Message every customer. The Mentor answers questions.</div>
+    <div><b>Week 1</b>Pause new loans. No teaser-rate hikes.</div>
+    <div><b>After</b>No dividends. CET1 stays at <span id="respCet1" data-v="sCet1"></span>, far above <span data-v="cet1Req1"></span>.</div>
+  </div></div>
+</section>
+
+<!-- 14 LESSONS -->
+<section class="slide light" data-sec="45" data-title="Lessons from 2008 and 2023" data-topic="13"
+ data-notes="Why I built it this way. In 2008, banks failed on weak underwriting, loose consumer and mortgage lending, high leverage and short-term wholesale funding. Basel III and Dodd-Frank followed. In 2018 thresholds for stricter oversight were raised, and in March 2023 Silicon Valley Bank, just below the new line, failed in a day: over ninety percent uninsured deposits, and long bonds with big unrealized losses. Signature and First Republic followed. Each lesson became a design rule at Haven.">
+  <div class="eyebrow rise">13 · Lessons from 2008 and 2023</div>
+  <h2 class="rise" style="--d:1">Every failure became a <em>design rule.</em></h2>
+  <div class="tl rise" style="--d:2">
+    <div class="ln"></div>
+    <div class="ev up r" style="left:8%"><span class="y">2008</span>Lehman fails; global crisis</div>
+    <div class="ev dn" style="left:27%"><span class="y">2010</span>Dodd-Frank; Basel III agreed</div>
+    <div class="ev up" style="left:46%"><span class="y">2018</span>Oversight thresholds raised</div>
+    <div class="ev dn r" style="left:66%"><span class="y">MAR 2023</span>SVB and Signature fail</div>
+    <div class="ev up r" style="left:86%"><span class="y">MAY 2023</span>First Republic fails</div>
+  </div>
+  <table class="t rise" style="--d:3;font-size:25px;margin-top:10px"><tr><th style="width:17%">Failure</th><th style="width:38%">What went wrong</th><th>Haven's rule</th></tr>
+    <tr><td>2008 crisis</td><td>Loose underwriting, leverage, wholesale funding</td><td>Verified income, <span data-v="allowPct"></span> allowance, <span data-v="lev"></span> leverage, deposit-funded</td></tr>
+    <tr><td>Silicon Valley Bank</td><td><span data-v="svbUnins"></span> uninsured, long bonds, run in one day</td><td><span data-v="insured"></span> insured, <span data-v="dur"></span>-year bonds, run playbook</td></tr>
+    <tr><td>Signature Bank</td><td>Concentrated deposits, rapid uninsured run</td><td>No depositor above <span data-v="maxDepositor"></span></td></tr>
+    <tr><td>First Republic</td><td>Long fixed-rate mortgages, uninsured funding</td><td>Fixed loans ≤ <span data-v="refiTerm"></span> years, insured funding</td></tr></table>
+</section>
+
+<!-- 15 CLOSE -->
+<section class="slide dark" data-sec="30" data-title="Close" data-topic="—"
+ data-notes="Back to the question. Attracts: {customers} customers, marketing paid back in {paybackMo} months, {insured} insured. Profits: break-even in year one, {roe3} return on equity by year three, no new capital. Survives: CET1 {sCet1} after the full stress and an LCR of {lcr}; the SVB-style bank fails. {checksPassed} of {checksTotal} checks pass, live from the model. The ask: {equity} to build a {assets} bank. Would you trust Haven with your first paycheck? Thank you.">
+  <div class="eyebrow rise">The guiding question · answered by the model</div>
+  <h2 class="rise two" style="--d:1"><span>Can a bank attract customers, earn a profit</span> <em>and survive the next crisis?</em></h2>
+  <div class="grid g3 lb" id="closechk" style="margin-top:44px"></div>
+  <div class="askbar fb rise" style="--d:5">
+    <div><div class="tag">The ask</div><div class="aq"><b data-v="equity"></b> of equity → a <b data-v="assets"></b> bank, <b data-v="customers"></b> customers, open through the next crisis.</div>
+      <div class="am"><span data-v="checksPassed"></span> of <span data-v="checksTotal"></span> checks pass · ◎ = plan target · computed live from the model</div></div>
+    <div class="acta"><div class="pq">Would you trust Haven with <em>your first paycheck?</em></div><span class="btn solid fund">Fund Haven Bank</span><div class="byline">Nicole Camello, Founder &amp; CEO</div></div>
+  </div>
+</section>
+
+<div id="pres"><div><div class="clk" id="pclk">15:00</div><div class="pc" id="ppace"></div></div><div class="nt" id="pnotes"></div><div class="nx"><div id="pnext"></div><div style="margin-top:10px">Keys: ←/→ slides · P presenter window · Shift+P this strip · O overview · F fullscreen · R reset timer</div></div></div>
+<div id="ov"><h3>Haven Bank · jump to a topic</h3><div class="gr"></div></div></div>
+<script>
+/* =====================================================================
+   Haven Bank: single source of truth.
+   Every number on every slide and in every speaker note comes from ASM.
+   Change numbers HERE ONLY. Slides use data-v="key" (text), data-cv="key"
+   (count-up), data-wv / data-mw="key" (bar widths); notes use {key}.
+   ===================================================================== */
+const ASM={
+  // Opening balance sheet ($M)
+  bs:{cash:90, ust:120, mbs:60, agy:30, refi:170, personal:156, card:70, allowance:16, other:20,
+      chk:210, sav:285, cd:90, otherLiab:15, equity:100},
+  // Basel standardized risk weights used for RWA
+  riskWeight:{cash:0, ust:0, mbs:.20, agy:.20, loans:1, other:1},
+  dur:2.5,                       // securities duration, years
+  // Customers and deposits
+  customers:65000, uninsured:.06, maxDepositor:.001, brokeredCap:.10, retention:.80,
+  // Marketing, year 1 ($M)
+  mkt:{budget:8.0, split:[['Referrals and community',.30],['Social and creator content',.30],['Employer and alumni partners',.25],['City events and campuses',.15]]},
+  // Yields, funding cost, expected loss rates
+  yld:{refi:.065, personal:.11, card:.18, secs:.04, cash:.0375}, depCost:.0258, savBeta:.60,
+  loss:{refi:.008, personal:.04, card:.07},
+  fees:{interchange:4.0, other:2.0}, opex:29.0,
+  // 3-year plan: year 1 is the income statement above; years 2-3 grow the balance sheet.
+  // Balances, fees and provisions scale with assets (same mix, same loss rates); opex grows slower
+  // (operating leverage); NIM lifts as loans become a larger share. No new capital is raised.
+  plan:{growth:[.30,.25], opexGrowth:[.20,.15], nimLift:[.0010,.0020], tax:.21},
+  niiPer100:-1.0,                // change in annual NII per +100bp ($M)
+  // Policy limits
+  lim:{borrower:150, employer:.03, refi:.45, unsecured:.60, refiTerm:7},
+  // Regulatory lines
+  req:{cet1:.07, lev:.05, newBankLev:.08},
+  // Funding-ask goals the Close slide checks against (our own bar, not regulation)
+  goals:{paybackMo:12, insured:.90, pretax:0, eff3:.60, roe3:.08, covMin:1.5},
+  // Headline stress and liquidity
+  // Liquidity Coverage Ratio (Basel III): high-quality liquid assets ÷ 30-day stressed outflows.
+  // Level 2A assets (agency MBS and debt) take a 15% haircut. Run-off rates are conservative for a digital bank:
+  // insured deposits 10% (Basel "less stable" retail), uninsured 25%, other liabilities assumed due in full; no inflows counted.
+  lcr:{l2aHaircut:.15, runInsured:.10, runUnins:.25, runOther:1, min:1},
+  stress:{shock:300, credit:2, intensity:68},
+  // Q&A backup: one-at-a-time year-1 sensitivities and rate scenarios
+  sens:{depCost:.005, loss:.01, rate:100, opexCut:.05}, rateScen:[-200,-100,100,200], insuredRunFactor:.25, haircut:.05, minCash:20, fhlb:80,
+  // SVB-style comparison bank (illustrative)
+  svb:{cash:30, secs:450, dur:6, loans:260, other:10, dep:690, otherLiab:15, equity:45, unins:.94, rwa:300, minCash:10, repo:false, fhlb:20}
+};
+
+/* ===== derived figures ===== */
+const B=ASM.bs, RW=ASM.riskWeight;
+const SECS=B.ust+B.mbs+B.agy, LOANS_G=B.refi+B.personal+B.card, LOANS_N=LOANS_G-B.allowance;
+const DEP=B.chk+B.sav+B.cd, ASSETS=B.cash+SECS+LOANS_N+B.other, LIABS=DEP+B.otherLiab;
+const RWA=B.cash*RW.cash+B.ust*RW.ust+B.mbs*RW.mbs+B.agy*RW.agy+LOANS_N*RW.loans+B.other*RW.other;
+const ATL={cash:B.cash,secs:SECS,dur:ASM.dur,loans:LOANS_N,loansGross:LOANS_G,other:B.other,dep:DEP,otherLiab:B.otherLiab,
+  equity:B.equity,unins:ASM.uninsured,rwa:RWA,minCash:ASM.minCash,repo:true,fhlb:ASM.fhlb,assets:ASM.bs.cash+SECS+LOANS_N+B.other};
+const S=ASM.svb;
+const SVB={...S,loansGross:S.loans,assets:S.cash+S.secs+S.loans+S.other};
+const INC=(()=>{const y=ASM.yld,l=ASM.loss;
+  const intInc=B.refi*y.refi+B.personal*y.personal+B.card*y.card+SECS*y.secs+B.cash*y.cash;
+  const intExp=DEP*ASM.depCost, nii=intInc-intExp, fees=ASM.fees.interchange+ASM.fees.other;
+  const prov=B.refi*l.refi+B.personal*l.personal+B.card*l.card, pretax=nii+fees-ASM.opex-prov;
+  return {intInc,intExp,nii,fees,prov,pretax,eff:ASM.opex/(nii+fees)}})();
+const LCR=(()=>{const L=ASM.lcr, l1=B.cash+B.ust, l2=(B.mbs+B.agy)*(1-L.l2aHaircut), hqla=l1+Math.min(l2,l1*2/3);
+  const out=DEP*(1-ASM.uninsured)*L.runInsured+DEP*ASM.uninsured*L.runUnins+B.otherLiab*L.runOther;
+  return {l1,l2,hqla,out,ratio:hqla/out}})();
+const PLAN=(()=>{const P=ASM.plan, yrs=[]; let sc=1, opex=ASM.opex, eq=B.equity;
+  for(let y=1;y<=3;y++){
+    if(y>1){sc*=1+P.growth[y-2]; opex*=1+P.opexGrowth[y-2]}
+    const assets=(B.cash+SECS+LOANS_N+B.other)*sc, nii=INC.nii*sc+(y>1?assets*P.nimLift[y-2]:0), fees=INC.fees*sc, prov=INC.prov*sc;
+    const pretax=nii+fees-opex-prov, net=pretax*(1-P.tax), eq0=eq; eq+=net;
+    yrs.push({y,sc,assets,nii,fees,opex,prov,pretax,net,eq0,eq1:eq,roe:net/((eq0+eq)/2),eff:opex/(nii+fees),
+      customers:ASM.customers*sc,cet1:eq/(RWA*sc),lev:eq/assets});
+  }
+  return yrs})(), Y3=PLAN[2];
+
+function model(b,shock,pct,credit=0){
+  const loss=b.secs*b.dur*shock/10000, secsAfter=b.secs-loss, cl=b.loansGross*credit/100;
+  const I=pct/100, eff=b.unins*I+(1-b.unins)*I*ASM.insuredRunFactor, out=b.dep*eff;
+  const cashU=Math.max(0,b.cash-b.minCash);
+  const t2=b.repo?secsAfter*(1-ASM.haircut):secsAfter;
+  const tiers=[{k:'cash',name:'Cash above minimum',cap:cashU},{k:'t2',name:b.repo?'Repo of securities':'Sell bonds (realize loss)',cap:t2},{k:'fhlb',name:'FHLB / discount window',cap:b.fhlb}];
+  let need=out; tiers.forEach(t=>{t.draw=Math.min(need,t.cap);need-=t.draw});
+  const total=tiers.reduce((a,t)=>a+t.cap,0), cov=out>0?total/out:99;
+  const equityAfter=b.equity-loss-cl, cet1=equityAfter/b.rwa;
+  const borrowed=b.repo?tiers[1].draw+tiers[2].draw:tiers[2].draw;
+  const assetsAfter=b.assets-loss-cl-out+borrowed, lev=assetsAfter>0?equityAfter/assetsAfter:0;
+  let verdict,vc;
+  if(equityAfter<=0){verdict='INSOLVENT';vc='bad'}
+  else if(cov<1){verdict='ILLIQUID';vc='bad'}
+  else if(cet1<ASM.req.cet1||cov<1.5){verdict='STRAINED';vc='warn'}
+  else{verdict='SURVIVES';vc='ok'}
+  return {cl,loss,secsAfter,eff,out,tiers,total,cov,equityAfter,cet1,assetsAfter,lev,verdict,vc,borrowed};
+}
+const HS=ASM.stress, H=model(ATL,HS.shock,HS.intensity,HS.credit), HSVB=model(SVB,HS.shock,HS.intensity,HS.credit);
+
+/* ===== display values: V (text) and N (numbers for count-ups and bars) ===== */
+const pct=(x,d=0)=>(x*100).toFixed(d)+'%', usd=(x,d=0)=>'$'+x.toFixed(d)+'M', n1=x=>x.toFixed(1);
+const V={
+  equity:usd(B.equity), assets:usd(ATL.assets), cash:usd(B.cash), secs:usd(SECS), ustN:String(B.ust), mbsN:String(B.mbs), agyN:String(B.agy), secsN:String(SECS),
+  loansGross:usd(LOANS_G), allowance:usd(B.allowance), netLoans:usd(LOANS_N), other:usd(B.other), deposits:usd(DEP), otherLiab:usd(B.otherLiab),
+  insured:pct(1-ASM.uninsured), unins:pct(ASM.uninsured), customers:ASM.customers.toLocaleString('en-US'),
+  avgBal:'$'+Math.round(DEP*1e3/ASM.customers)+'K', maxDepositor:pct(ASM.maxDepositor,1), brokeredCap:pct(ASM.brokeredCap), retention:pct(ASM.retention),
+  mktBudget:usd(ASM.mkt.budget,1), cac:'$'+Math.round(ASM.mkt.budget*1e6/ASM.customers),
+  niiShare:pct(INC.nii/(INC.nii+INC.fees)), feeShare:pct(INC.fees/(INC.nii+INC.fees)),
+  cet1:pct(B.equity/RWA,1), cet1Req:pct(ASM.req.cet1), cet1Req1:pct(ASM.req.cet1,1), levReq1:pct(ASM.req.lev,1), lev:pct(B.equity/ATL.assets,1), levReq:pct(ASM.req.lev),
+  ltd:pct(LOANS_G/DEP), liquid:pct((B.cash+SECS)/ATL.assets), rwa:usd(RWA),
+  lcr:pct(LCR.ratio), lcrMin:pct(ASM.lcr.min), hqla:usd(LCR.hqla), lcrOut:usd(LCR.out),
+  allowPct:pct(B.allowance/LOANS_G,1), lossCard:pct(ASM.loss.card), lossPers:pct(ASM.loss.personal), lossRefi:pct(ASM.loss.refi,1),
+  maxBorrower:'$'+ASM.lim.borrower+'K', maxEmployer:pct(ASM.lim.employer), refiCap:pct(ASM.lim.refi), unsecCap:pct(ASM.lim.unsecured), refiTerm:String(ASM.lim.refiTerm),
+  dur:String(ASM.dur), bondPer100:pct(ASM.dur/100,1), niiPer100:usd(Math.abs(ASM.niiPer100),1), savBeta:pct(ASM.savBeta),
+  shock:HS.shock+'bp', creditPts:String(HS.credit), runPct:pct(H.eff), runOut:usd(H.out),
+  bondLoss:usd(H.loss,1), sLoanLoss:usd(H.cl,1), sEquity:usd(H.equityAfter,1), sCet1:pct(H.cet1,1), sCov:n1(H.cov)+'x',
+  svbUnins:pct(S.unins), svbDur:String(S.dur), svbCash:pct(S.cash/SVB.assets),
+  intIncN:n1(INC.intInc), intExpN:'('+n1(INC.intExp)+')', niiN:n1(INC.nii), feesN:n1(INC.fees), opexN:'('+n1(ASM.opex)+')', provN:'('+n1(INC.prov)+')', pretaxN:n1(INC.pretax),
+  nii:usd(INC.nii,1), fees:usd(INC.fees,1), interchange:usd(ASM.fees.interchange,1), otherFees:usd(ASM.fees.other,1), opex:usd(ASM.opex,1), prov:usd(INC.prov,1), pretax:usd(INC.pretax,1),
+  eff1:pct(INC.eff), eff3:pct(Y3.eff), roe3:pct(Y3.roe,1), roe1:pct(PLAN[0].roe,1), net3:usd(Y3.net,1), assets3:usd(Y3.assets),
+  customers3:(Math.round(Y3.customers/1000)*1000).toLocaleString('en-US'), cet13:pct(Y3.cet1,1), lev3:pct(Y3.lev,1), newBankLev:pct(ASM.req.newBankLev),
+  growth2:pct(ASM.plan.growth[0]), growth3:pct(ASM.plan.growth[1]), tax:pct(ASM.plan.tax), equity3:usd(Y3.eq1,1),
+  yRefi:pct(ASM.yld.refi,1), yPers:pct(ASM.yld.personal,1), yCard:pct(ASM.yld.card,1), ySecsCash:pct(ASM.yld.secs,1)+' / '+pct(ASM.yld.cash,2), depCost:pct(ASM.depCost,1),
+  revPerCust:'$'+Math.round((INC.nii+INC.fees)*1e6/ASM.customers), opexPerCust:'$'+Math.round(ASM.opex*1e6/ASM.customers),
+  paybackMo:String(Math.round(ASM.mkt.budget/((INC.nii+INC.fees-ASM.opex+ASM.mkt.budget-INC.prov)/12))),
+  repoCap:usd(SECS*(1-ASM.haircut)), brokeredUsd:usd(DEP*ASM.brokeredCap),
+  minCash:usd(ASM.minCash), haircut:pct(ASM.haircut), fhlb:usd(ASM.fhlb), insRun:pct(ASM.insuredRunFactor)
+};
+ASM.mkt.split.forEach((s,i)=>V['mkt'+i]=pct(s[1]));
+/* ===== Q&A backup figures ===== */
+const SE=ASM.sens, QA={
+  preMkt:INC.pretax+ASM.mkt.budget,
+  dDep:-DEP*SE.depCost, dLoss:-LOANS_G*SE.loss, dRate:ASM.niiPer100*SE.rate/100, dOpex:ASM.opex*SE.opexCut,
+  rates:ASM.rateScen.map(s=>({s,bond:-SECS*ASM.dur*s/1e4,nii:ASM.niiPer100*s/100})),
+  cet1ExAoci:(H.equityAfter+H.loss)/RWA,
+  solve(f,lo,hi){for(let k=0;k<60;k++){const m=(lo+hi)/2;f(m)?hi=m:lo=m}return hi}
+};
+QA.breakCredit=QA.solve(c=>model(ATL,HS.shock,HS.intensity,c).cet1<ASM.req.cet1,0,100);
+QA.insolvCredit=QA.solve(c=>model(ATL,HS.shock,HS.intensity,c).equityAfter<=0,0,100);
+QA.breakRate=QA.solve(s=>model(ATL,s,HS.intensity,0).cet1<ASM.req.cet1,0,5000);
+QA.maxRun=model(ATL,HS.shock,100,HS.credit);
+const sg=(x,d=1)=>(x<0?'−':'+')+'$'+Math.abs(x).toFixed(d)+'M';
+Object.assign(V,{
+  preMkt:usd(QA.preMkt,1), mktBudget1:usd(ASM.mkt.budget,1),
+  sDepCost:(SE.depCost*100).toFixed(1)+' pt', sLoss:(SE.loss*100).toFixed(0)+' pt', sRate:'+'+SE.rate+'bp', sOpex:pct(SE.opexCut),
+  dDep:sg(QA.dDep), dLoss:sg(QA.dLoss), dRate:sg(QA.dRate), dOpex:sg(QA.dOpex),
+  pDep:usd(INC.pretax+QA.dDep,1).replace('$-','−$'), pLoss:usd(INC.pretax+QA.dLoss,1).replace('$-','−$'), pRate:usd(INC.pretax+QA.dRate,1).replace('$-','−$'), pOpex:usd(INC.pretax+QA.dOpex,1),
+  cet1ExAoci:pct(QA.cet1ExAoci,1), aociGap:pct(QA.cet1ExAoci-H.cet1,1),
+  breakCredit:(QA.breakCredit).toFixed(1)+' pts', insolvCredit:(QA.insolvCredit).toFixed(1)+' pts', breakRate:'+'+(Math.round(QA.breakRate/25)*25).toLocaleString('en-US')+'bp',
+  credX:(QA.breakCredit/HS.credit).toFixed(0)+'x', maxRunOut:usd(QA.maxRun.out), maxRunPct:pct(QA.maxRun.eff), maxRunCov:n1(QA.maxRun.cov)+'x', maxRunCet1:pct(QA.maxRun.cet1,1)
+});
+QA.rates.forEach((r,i)=>{V['rS'+i]=(r.s>0?'+':'−')+Math.abs(r.s)+'bp';V['rB'+i]=sg(r.bond);V['rN'+i]=sg(r.nii)});
+
+/* ===== Close slide: the guiding question, answered by the model ===== */
+const PAYBACK=ASM.mkt.budget/((INC.nii+INC.fees-ASM.opex+ASM.mkt.budget-INC.prov)/12), G=ASM.goals;
+const CHECKS=[
+  {k:'Attracts',go:3,rows:[
+    ['Customers, year 1',V.customers,'plan','target'],
+    ['Marketing payback',V.paybackMo+' months','goal ≤ '+G.paybackMo+' months',PAYBACK<=G.paybackMo],
+    ['Deposits insured',V.insured,'goal ≥ '+pct(G.insured),1-ASM.uninsured>=G.insured]]},
+  {k:'Profits',go:12,rows:[
+    ['Pre-tax, year 1',V.pretax,'goal ≥ $0',INC.pretax>=G.pretax],
+    ['Efficiency ratio',V.eff1+' → '+V.eff3,'goal ≤ '+pct(G.eff3)+' by yr 3',Y3.eff<=G.eff3],
+    ['Return on equity, yr 3',V.roe3,'goal ≥ '+pct(G.roe3)+', no new capital',Y3.roe>=G.roe3]]},
+  {k:'Survives',go:13,rows:[
+    ['Stressed CET1',V.sCet1,'minimum + buffer '+V.cet1Req1,H.cet1>=ASM.req.cet1],
+    ['Liquidity coverage (LCR)',V.lcr,'rule ≥ '+V.lcrMin,LCR.ratio>=ASM.lcr.min],
+    ['Full stress test',H.verdict==='SURVIVES'?'survives':H.verdict.toLowerCase(),'SVB-style: '+HSVB.verdict.toLowerCase(),H.verdict==='SURVIVES']]}];
+V.checksPassed=String(CHECKS.reduce((n,c)=>n+c.rows.filter(r=>r[3]===true).length,0));
+V.checksTotal=String(CHECKS.reduce((n,c)=>n+c.rows.filter(r=>r[3]!=='target').length,0));
+const N={customers:ASM.customers, cac:Math.round(ASM.mkt.budget*1e6/ASM.customers), retention:ASM.retention*100,
+  cet1:+(B.equity/RWA*100).toFixed(1), insured:(1-ASM.uninsured)*100, unins:ASM.uninsured*100, svbUnins:S.unins*100,
+  liquid:Math.round((B.cash+SECS)/ATL.assets*100), sCov:+H.cov.toFixed(1), cet1Meter:B.equity/RWA*100/30*100};
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const M=(x,d=0)=>(x<0?'−':'')+'$'+Math.abs(x).toFixed(d)+'M';
+
+/* ===== fill placeholders ===== */
+function fillValues(){
+  const miss=k=>console.error('Missing model key: '+k);
+  $$('[data-v]').forEach(e=>{const k=e.dataset.v;if(k in V)e.textContent=V[k];else miss(k)});
+  $$('[data-cv]').forEach(e=>{const k=e.dataset.cv;if(k in N)e.dataset.count=N[k];else miss(k)});
+  $$('[data-wv]').forEach(e=>{const k=e.dataset.wv;if(k in N)e.dataset.w=N[k];else miss(k)});
+  $$('[data-mw]').forEach(e=>{const k=e.dataset.mw;if(k in N)e.style.width=N[k]+'%';else miss(k)});
+  $$('.slide[data-notes]').forEach(s=>{s.dataset.notes=s.dataset.notes.replace(/\{(\w+)\}/g,(_,k)=>{if(k in V)return V[k];miss(k);return '{'+k+'}'})});
+  $('#sshock').value=HS.shock; $('#scred').value=HS.credit; $('#sint').value=HS.intensity;
+}
+
+const SHEET={
+  assets:[['cash','Cash and Fed reserves',B.cash],['ust','Treasuries',B.ust],['mbs','Agency MBS',B.mbs],['agy','Agency debt',B.agy],['loans',`Net loans (gross ${LOANS_G} less ${B.allowance} allowance)`,LOANS_N],['oth','Other assets (tech, premises)',B.other]],
+  liab:[['chk','Everyday checking',B.chk],['sav','Savings and goal buckets',B.sav],['cd','Insured CDs',B.cd],['repo','Repo borrowing',0],['ol','Other liabilities',B.otherLiab]],
+  equity:B.equity};
+const TIPS={
+  cash:`Our first line of defense in a run. We keep ${V.minCash} as an operating minimum; the rest is usable immediately.`,
+  ust:'Short Treasuries. Can be borrowed against (repo) within hours without selling at a loss.',
+  mbs:`Agency mortgage securities, ${pct(RW.mbs)} risk weight, government-sponsored credit.`,
+  agy:'Agency debt, short and laddered.',
+  loans:`Student-loan refinancing, personal loans and the credit-builder card. Private loans: no government guarantee, so a ${V.allowPct} allowance.`,
+  oth:'Technology build, premises and prepaid items.',
+  chk:'Everyday accounts of young professionals. Small balances, mostly insured, low cost.',
+  sav:`Savings and goal buckets at market rates. Rate-sensitive; deposit beta assumed at ${V.savBeta}.`,
+  cd:`Insured CDs for term funding. Brokered CDs are capped at ${V.brokeredCap} of deposits.`,
+  repo:'Appears only after the stress: cash raised by pledging Treasuries, so no forced sale.',
+  ol:'Accrued interest, payables and other short-term obligations.',
+  eq:`The shock absorber. Day one: ${V.equity}, ${V.lev} of assets and ${V.cet1} of risk-weighted assets (${V.rwa}).`
+};
+
+/* ===== charts ===== */
+function hbars(el,rows,max,fmt=v=>v){
+  el.innerHTML=rows.map(r=>`<div class="hb"><span>${r[0]}</span><div class="tr"><i data-w="${r[1]/max*100}" style="${r[3]?'background:'+r[3]:''}"></i></div><span class="v">${fmt(r[1])}</span></div>`).join('');
+}
+function renderClose(){
+  const el=$('#closechk'); if(!el)return;
+  el.innerHTML=CHECKS.map((c,i)=>{const ok=c.rows.every(r=>r[3]!==false);
+    return `<div class="card ask rise" style="--d:${i+2}" data-go="${c.go}"><div class="ah"><span class="tag">${c.k}?</span><span class="av ${ok?'ok':'bad'}">${ok?'Yes ✓':'Not yet ✕'}</span></div>`+
+    c.rows.map(r=>`<div class="ar"><div><div class="al">${r[0]}</div><div class="ag">${r[2]}</div></div><div class="ax">${r[1]}</div><i class="${r[3]===true?'ok':r[3]===false?'bad':'tg'}">${r[3]===true?'✓':r[3]===false?'✕':'◎'}</i></div>`).join('')+
+    `<div class="ae">Evidence: slide ${c.go} →</div></div>`}).join('');
+}
+function initCharts(){
+  const mk=ASM.mkt.split.map(s=>[`${s[0]} (${pct(s[1])})`,ASM.mkt.budget*s[1]]);
+  hbars($('#mktbars'),mk,Math.max(...mk.map(r=>r[1])),v=>'$'+v.toFixed(1));
+  $('#revsplit').innerHTML=`<div style="display:flex;height:64px;border-radius:99px;overflow:hidden;font-family:var(--mono);font-size:21px"><div style="flex:${INC.nii};background:#0A2A33;color:#5ED3C9;display:grid;place-items:center">Net interest income ${V.nii} · ${V.niiShare}</div><div style="flex:${INC.fees};background:linear-gradient(135deg,#5ED3C9,#2BB3C0);color:#06323A;display:grid;place-items:center">Fees ${V.fees}</div></div><div class="small" style="margin-top:8px;font-size:20px">Fees: card interchange ${V.interchange} + other ${V.otherFees}</div>`;
+  const dd=[['Everyday checking',B.chk,'#0A2A33'],['Savings and goal buckets',B.sav,'#0E7C8C'],['Insured CDs',B.cd,'#5ED3C9']];
+  const R=150,C=2*Math.PI*R; let off=0,arcs='';
+  dd.forEach(d=>{const len=d[1]/DEP*C;arcs+=`<circle r="${R}" cx="210" cy="210" fill="none" stroke="${d[2]}" stroke-width="70" stroke-dasharray="${len-3} ${C-len+3}" stroke-dashoffset="${-off}" transform="rotate(-90 210 210)"/>`;off+=len});
+  $('#depdonut').innerHTML=`<svg viewBox="0 0 420 420" width="400"><g>${arcs}</g><text x="210" y="205" text-anchor="middle" font-size="58" font-weight="700" fill="#0A2A33">${V.deposits}</text><text x="210" y="240" text-anchor="middle" font-size="20" fill="#0A2A33" opacity=".7">total deposits</text></svg>
+  <div style="font-size:21px;margin-top:6px">${dd.map(d=>`<div style="display:flex;gap:12px;align-items:center;margin:4px 0"><i style="width:18px;height:18px;border-radius:6px;background:${d[2]}"></i>${d[0]}<b class="mono" style="margin-left:auto">$${d[1]}M</b></div>`).join('')}</div>`;
+  const lb=[['Student-loan refinancing',B.refi],['Personal loans',B.personal],['Credit-builder card',B.card]];
+  hbars($('#loanbars'),lb,Math.max(...lb.map(r=>r[1])),v=>'$'+v+'M');
+  const sh=[-100,100,200,300], sec=sh.map(s=>-SECS*ASM.dur*s/10000), nii=sh.map(s=>ASM.niiPer100*s/100);
+  const W=760,H2=430,z=215,sc=170/Math.max(18,...sec.map(Math.abs),...nii.map(Math.abs)); let g='';
+  sh.forEach((s,i)=>{const x=60+i*180;
+    const a=sec[i],b=nii[i];
+    g+=`<rect x="${x}" y="${a>=0?z-a*sc:z}" width="62" height="${Math.abs(a)*sc}" fill="${a>=0?'#2F9E7A':'#E5604D'}" rx="8"/><text x="${x+31}" y="${a>=0?z-a*sc-8:z+Math.abs(a)*sc+24}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="19">${a>=0?'+':'−'}${Math.abs(a).toFixed(1)}</text>`;
+    g+=`<rect x="${x+68}" y="${b>=0?z-b*sc:z}" width="62" height="${Math.abs(b)*sc}" fill="#0E7C8C" rx="8"/><text x="${x+99}" y="${b>=0?z-b*sc-8:z+Math.abs(b)*sc+24}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="19">${b>=0?'+':'−'}${Math.abs(b).toFixed(1)}</text>`;
+    g+=`<text x="${x+65}" y="${H2-6}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="20">${s>0?'+':'−'}${Math.abs(s)}bp</text>`;});
+  $('#rateviz').innerHTML=`<svg viewBox="0 0 ${W} ${H2}" width="100%"><line x1="40" x2="${W-10}" y1="${z}" y2="${z}" stroke="#0A2A33" stroke-width="2"/>${g}</svg><div style="display:flex;gap:30px;font-size:20px"><span><i style="display:inline-block;width:16px;height:16px;background:#E5604D;margin-right:8px;border-radius:4px"></i>Securities value</span><span><i style="display:inline-block;width:16px;height:16px;background:#0E7C8C;margin-right:8px;border-radius:4px"></i>Annual net interest income</span></div>`;
+  const cet1=B.equity/RWA*100, lev=B.equity/ATL.assets*100;
+  const cap=[['CET1 ratio',cet1,ASM.req.cet1*100,`Basel III minimum + buffer ${pct(ASM.req.cet1,1)}`],['Leverage ratio',lev,ASM.req.lev*100,`Well-capitalized ${pct(ASM.req.lev,1)}`],['Tier 1 leverage, early-years',lev,ASM.req.newBankLev*100,`Typical new-bank expectation ${pct(ASM.req.newBankLev)}`]];
+  $('#capviz').innerHTML=cap.map(c=>`<div style="margin:18px 0"><div style="display:flex;justify-content:space-between;font-size:24px"><span>${c[0]}</span><b class="mono">${c[1].toFixed(1)}%</b></div><div style="position:relative;height:38px;background:rgba(10,42,51,.08);border-radius:99px;margin:6px 0"><div class="capb" data-w="${c[1]/30*100}" style="height:100%;width:0;background:linear-gradient(90deg,#2F9E7A,#5ED3C9);border-radius:99px;transition:width 1s"></div><div style="position:absolute;top:-6px;bottom:-6px;left:${c[2]/30*100}%;width:4px;background:#E5604D;border-radius:2px"></div></div><div class="small" style="font-size:19px">Requirement line: ${c[3]}</div></div>`).join('');
+  const lim=[['Student-loan refinancing',B.refi/LOANS_G,ASM.lim.refi],['Unsecured: personal loans + card',(B.personal+B.card)/LOANS_G,ASM.lim.unsecured]];
+  $('#limbars').innerHTML=lim.map(([nm,a,l])=>`<div class="lmt"><div class="lh"><span>${nm}</span><b class="mono">${pct(a)} <span class="muted">/ limit ${pct(l)}</span></b></div><div class="ltr"><i data-w="${a*100}"></i><s style="left:${l*100}%"></s></div></div>`).join('')
+    +`<div class="small" style="font-size:21px;margin-top:12px">Allowance ${V.allowance} vs expected year-1 losses ${V.prov}.</div>`;
+  const rwr=[['Loans (net)',LOANS_N,RW.loans],['Other assets',B.other,RW.other],['Agency MBS + debt',B.mbs+B.agy,RW.mbs],['Cash + Treasuries',B.cash+B.ust,RW.ust]];
+  $('#rwaviz').innerHTML=`<div class="rwa">${rwr.map(([nm,v,w],i)=>`${i?'<em>+</em>':''}<div><span>${nm}</span><b class="mono">${v} × ${pct(w)}</b><small class="mono">= ${(v*w).toFixed(0)}</small></div>`).join('')}<em>=</em><div class="tot"><span>Risk-weighted assets</span><b class="mono">${V.rwa}</b><small class="mono">CET1 = ${V.equity} ÷ ${V.rwa} = ${V.cet1}</small></div></div>`;
+  const box=(x,y,w,h,t,s,fill='#FFFFFF',stroke='#0E7C8C',tc='#0A2A33')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text x="${x+w/2}" y="${y+h/2-(s?4:-8)}" text-anchor="middle" font-size="22" font-weight="700" fill="${tc}">${t}</text>${s?`<text x="${x+w/2}" y="${y+h/2+22}" text-anchor="middle" font-size="15" fill="${tc}" opacity=".75">${s}</text>`:''}`;
+  const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2BB3C0" stroke-width="3" marker-end="url(#ah)"/>`;
+  $('#archviz').innerHTML=`<svg viewBox="0 0 800 520" width="100%"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2BB3C0"/></marker></defs>
+  ${box(10,200,150,100,'Customers','App · web')}${ar(160,250,215,250)}
+  ${box(215,200,160,100,'API layer','security gateway')}${ar(375,225,430,170)}${ar(375,275,430,330)}
+  ${box(430,120,170,100,'Vendor core','cloud, redundant')}${box(430,290,170,100,'Haven ledger','we own the record','#0A2A33','#5ED3C9','#EAF6F7')}
+  ${ar(600,170,626,226)}${ar(600,340,626,274)}${box(628,200,168,100,'Payment rails','ACH · RTP · FedNow')}
+  ${box(150,10,460,80,'AI Mentor','explains · forecasts · supports. Never decides credit.','#DDF3F1','#0E7C8C')}${ar(300,90,300,198)}
+  ${box(215,410,300,80,'Human credit officer','reviews every denial','#2F9E7A','#0A2A33','#FFFFFF')}${ar(300,300,300,408)}</svg>`;
+  const pts=[['Haven',.84,.86,'#0E7C8C',22],['Chime, neobanks',.28,.42,'#0A2A33',15],['SoFi',.5,.62,'#0A2A33',15],['Budgeting apps',.86,.2,'#0A2A33',15],['Ally',.22,.8,'#0A2A33',15],['Capital One',.12,.92,'#0A2A33',15]];
+  $('#posmap').innerHTML=`<svg viewBox="0 0 720 500" width="100%"><rect x="50" y="10" width="650" height="430" rx="18" fill="rgba(255,255,255,.5)" stroke="#0A2A33" stroke-opacity=".2"/><line x1="375" x2="375" y1="10" y2="440" stroke="#0A2A33" stroke-opacity=".12"/><line x1="50" x2="700" y1="225" y2="225" stroke="#0A2A33" stroke-opacity=".12"/>
+  ${pts.map(p=>`<circle cx="${50+p[1]*650}" cy="${440-p[2]*430}" r="${p[4]}" fill="${p[3]}" ${p[0]==='Haven'?'stroke="#5ED3C9" stroke-width="5"':'opacity=".85"'}/><text x="${50+p[1]*650}" y="${440-p[2]*430-p[4]-8}" text-anchor="middle" font-size="${p[0]==='Haven'?26:21}" font-weight="${p[0]==='Haven'?700:500}">${p[0]}</text>`).join('')}
+  <text x="375" y="480" text-anchor="middle" font-size="21" font-family="IBM Plex Mono,monospace">Depth of guidance →</text><text transform="translate(18 225) rotate(-90)" text-anchor="middle" font-size="21" font-family="IBM Plex Mono,monospace">Full banking: deposits + credit →</text></svg>`;
+  const s1=INC.nii, s2=s1+INC.fees, s3=s2-ASM.opex, s4=s3-INC.prov;
+  const wf=[['NII',0,s1,'#0A2A33',n1(INC.nii)],['Fees',s1,s2,'#2F9E7A',n1(INC.fees)],['Opex',s2,s3,'#E5604D','−'+n1(ASM.opex)],['Provision',s3,s4,'#E5604D','−'+n1(INC.prov)],['Pre-tax',0,s4,'#0E7C8C',n1(INC.pretax)]];
+  const sc2=170/Math.ceil(s2), base=222; let w='';
+  wf.forEach((r,i)=>{const lo=Math.min(r[1],r[2]),hi=Math.max(r[1],r[2]),x=30+i*140;
+    w+=`<rect x="${x}" y="${base-hi*sc2}" width="100" height="${Math.max((hi-lo)*sc2,3)}" fill="${r[3]}" rx="8"/><text x="${x+50}" y="${base-hi*sc2-9}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="21">${r[4]}</text><text x="${x+50}" y="${base+30}" text-anchor="middle" font-size="21">${r[0]}</text>`;});
+  $('#wfall').innerHTML=`<svg viewBox="0 0 740 262" width="100%"><line x1="20" x2="730" y1="${base}" y2="${base}" stroke="#0A2A33"/>${w}</svg>`;
+  // 3-year path: net income bars, ROE above, efficiency and size below
+  const mxN=Math.max(...PLAN.map(p=>p.net)), b3=170; let g3='';
+  PLAN.forEach((p,i)=>{const x=40+i*240, h=Math.max(p.net/mxN*110,4), last=i===2;
+    g3+=`<rect x="${x}" y="${b3-h}" width="150" height="${h}" rx="8" fill="${last?'#0E7C8C':'#0A2A33'}" opacity="${last?1:.35+i*.25}"/>
+    <text x="${x+75}" y="${b3-h-36}" text-anchor="middle" font-size="27" font-weight="700" fill="${last?'#0E7C8C':'#0A2A33'}">ROE ${pct(p.roe,1)}</text>
+    <text x="${x+75}" y="${b3-h-10}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="19">net ${n1(p.net)}</text>
+    <text x="${x+75}" y="${b3+28}" text-anchor="middle" font-size="21" font-weight="600">Year ${p.y}</text>
+    <text x="${x+75}" y="${b3+54}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="18">eff ${pct(p.eff)} · ${usd(p.assets)}</text>`;
+    if(i<2)g3+=`<text x="${x+195}" y="${b3-40}" text-anchor="middle" font-size="26" fill="#0E7C8C">→</text>`});
+  $('#path3').innerHTML=`<svg viewBox="0 0 740 232" width="100%"><line x1="20" x2="730" y1="${b3}" y2="${b3}" stroke="#0A2A33"/>${g3}</svg>`;
+}
+
+/* ===== balance sheet ===== */
+let bsMode=0;
+function renderBS(){
+  const m=H, s=1-m.eff, ps=m.secsAfter/ATL.secs;
+  const A=SHEET.assets.map(r=>{let v=r[2];if(bsMode){if(r[0]==='cash')v=ATL.cash-m.tiers[0].draw;else if(r[0]==='loans')v=r[2]-m.cl;else if(['ust','mbs','agy'].includes(r[0]))v=r[2]*ps}return [r[0],r[1],v]});
+  const L=SHEET.liab.map(r=>{let v=r[2];if(bsMode){if(['chk','sav','cd'].includes(r[0]))v=r[2]*s;else if(r[0]==='repo')v=m.borrowed}return [r[0],r[1],v]});
+  const eq=bsMode?m.equityAfter:SHEET.equity, tA=A.reduce((a,r)=>a+r[2],0), tL=L.reduce((a,r)=>a+r[2],0);
+  const d=bsMode?1:0, fm=v=>v.toFixed(d);
+  const row=r=>`<div class="bsr" data-k="${r[0]}"><span>${r[1]}</span><span>${fm(r[2])}</span></div>`;
+  $('#bsA').innerHTML=A.map(row).join('')+`<div class="bsr tot"><span>Total assets</span><span>${fm(tA)}</span></div>`;
+  $('#bsL').innerHTML=L.map(row).join('')+`<div class="bsr tot"><span>Total liabilities</span><span>${fm(tL)}</span></div><div class="bsr eq" data-k="eq"><span>Common equity</span><span>${fm(eq)}</span></div><div class="bsr tot"><span>Total liabilities and equity</span><span>${fm(tL+eq)}</span></div>`;
+  const ok=Math.abs(tA-tL-eq)<0.05; $('#bscheck').textContent=ok?'Assets = Liabilities + Equity ✓':'DOES NOT BALANCE';
+  const dep=L.filter(r=>['chk','sav','cd'].includes(r[0])).reduce((a,r)=>a+r[2],0), sec=A.filter(r=>['ust','mbs','agy'].includes(r[0])).reduce((a,r)=>a+r[2],0);
+  tween($('#r1'),(eq/tA*100).toFixed(1)+'%'); tween($('#r2'),(LOANS_G/dep*100).toFixed(0)+'%'); tween($('#r3'),((A[0][2]+sec)/tA*100).toFixed(0)+'%');
+  $$('#bsA .bsr[data-k],#bsL .bsr[data-k]').forEach(e=>e.addEventListener('mouseenter',()=>{$('#bstip').textContent=TIPS[e.dataset.k]}));
+  window.__bs={ok,tA,tL,eq,mode:bsMode};
+}
+$('#bsseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bsMode=+b.dataset.m;$$('#bsseg button').forEach(x=>x.classList.toggle('on',x===b));renderBS();$('#bstip').textContent=bsMode?`After the headline stress: ${V.runOut} of deposits left, cash used first, then repo against Treasuries. Equity absorbed ${V.bondLoss} of bond marks and ${V.sLoanLoss} of loan losses.`:'Hover any line.'});
+
+/* ===== phone tabs ===== */
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.scr').forEach(s=>s.classList.toggle('on',s.dataset.s===b.dataset.t))}));
+
+/* ===== number tween: animate a displayed figure from its old value to the new one ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function tween(el,txt,ms=420){
+  const re=/(\d[\d,]*(?:\.\d+)?)/, nm=txt.match(re), old=el.dataset.tv!=null?el.dataset.tv:el.textContent, om=old.match(re);
+  el.dataset.tv=txt; if(el._raf)cancelAnimationFrame(el._raf);
+  const pre=nm&&txt.slice(0,nm.index), suf=nm&&txt.slice(nm.index+nm[0].length);
+  if(RM.matches||!nm||!om||old.slice(0,om.index)!==pre||old.slice(om.index+om[0].length)!==suf||old===txt){el.textContent=txt;return}
+  const a=+om[0].replace(/,/g,''), b=+nm[0].replace(/,/g,''), dp=(nm[0].split('.')[1]||'').length, cm=nm[0].includes(','), t0=performance.now();
+  const f=v=>cm?v.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp}):v.toFixed(dp);
+  const step=n=>{const p=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-p,3);el.textContent=pre+f(a+(b-a)*e)+suf;if(p<1)el._raf=requestAnimationFrame(step);else{el.textContent=txt;el._raf=0}};
+  el._raf=requestAnimationFrame(step);
+}
+
+/* ===== stress slide ===== */
+let smode='atl';
+function updStress(){
+  const b=smode==='atl'?ATL:SVB, shock=+$('#sshock').value, pct=+$('#sint').value, cr=+$('#scred').value, m=model(b,shock,pct,cr);
+  $('#oshock').textContent='+'+shock+'bp'; $('#oint').textContent=pct+'%'; $('#ocred').textContent='+'+cr.toFixed(1)+'%';
+  const set=(id,t,c)=>{const e=$(id);tween(e,t);e.className='v'+(c?' '+c:'')};
+  set('#k1','−'+M(m.loss+m.cl,1)); $('#k1s').textContent=`bonds ${M(m.loss,1)} + loans ${M(m.cl,1)}`;
+  set('#k2',M(m.equityAfter,1),m.equityAfter<=0?'bad':''); $('#k2s').textContent='from '+M(b.equity);
+  set('#k3',(m.cet1*100).toFixed(1)+'%',m.cet1<.045?'bad':m.cet1<ASM.req.cet1?'warn':'ok');
+  set('#k4',M(m.out)); tween($('#k4s'),(m.eff*100).toFixed(1)+'% of deposits');
+  set('#k5',m.lev>0?(m.lev*100).toFixed(1)+'%':'n/a',m.lev<ASM.req.lev?'bad':'ok');
+  set('#k6',m.cov>=99?'∞':m.cov.toFixed(1)+'x',m.cov<1?'bad':m.cov<1.5?'warn':'ok');
+  const v=$('#sverdict'); v.textContent=m.verdict; v.className='verdict '+m.vc;
+  const mx=Math.max(m.out,...m.tiers.map(t=>t.cap),1);
+  $('#stiers').innerHTML=m.tiers.map(t=>`<div class="tier"><span>${t.name}</span><div class="tr"><i style="width:${t.cap/mx*100}%"></i><u style="width:${t.draw/mx*100}%"></u></div><span class="v">${M(t.cap)}</span></div>`).join('')+`<div class="tier"><span>Deposit outflow</span><div class="tr"><i class="out" style="width:${m.out/mx*100}%"></i></div><span class="v">${M(m.out)}</span></div>`;
+  tween($('#respCet1'),(model(ATL,shock,pct,cr).cet1*100).toFixed(1)+'%');
+  window.__stress=m;
+}
+['sshock','sint','scred'].forEach(id=>{const e=$('#'+id);e.addEventListener('input',updStress);e.addEventListener('change',()=>e.blur())});
+$('#smode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;smode=b.dataset.m;$$('#smode button').forEach(x=>x.classList.toggle('on',x===b));updStress()});
+
+/* ===== bank run simulator ===== */
+let rmode='atl',rday=0,rtimer=null;
+const CUM=[0,.18,.42,.58,.69,.77,.83,.88,.92,.96,1];
+function runFeedText(m,d,used,prevUsed){
+  const ev=[];
+  if(d===1)ev.push(['Deposit watch goes hourly; contingency committee convened.',0]);
+  if(rmode==='atl'){
+    if(used[0]>=m.tiers[0].cap*.5&&prevUsed[0]<m.tiers[0].cap*.5)ev.push(['Treasury opens repo lines against Treasuries.',0]);
+    if(d===2)ev.push(['In-app notice to every customer: deposits are insured, no action needed. Mentor answers questions.',0]);
+    if(used[1]>0&&prevUsed[1]===0)ev.push(['Cash tier used. Funding via repo: no bonds sold, no loss realized.',0]);
+    if(d===4)ev.push(['FHLB and discount window pre-positioned, not needed.',0]);
+    if(d===5)ev.push(['Savings rates held at market; new lending paused.',0]);
+    if(d===7)ev.push(['Daily outflow below 5% of the total. Run is fading.',0]);
+    if(d===10)ev.push(['Run over. Bank open, capital intact, no regulator needed.',0]);
+  }else{
+    if(d===1)ev.push([`Cash buffer is thin: ${V.svbCash} of assets.`,1]);
+    if(used[1]>0&&prevUsed[1]===0)ev.push(['Forced to sell bonds below cost: losses become real.',1]);
+    if(d===2)ev.push(['Marked equity is already negative: $'+Math.abs(m.equityAfter).toFixed(0)+'M hole.',1]);
+    if(d===3)ev.push(['No contingency funding lined up. Rumors accelerate.',1]);
+    if(d===4)ev.push(['Regulators close the bank. FDIC takes control.',1]);
+  }
+  return ev;
+}
+function renderRun(d,m){
+  const cum=m.out*CUM[d]; let need=cum; const used=m.tiers.map(t=>{const u=Math.min(need,t.cap);need-=u;return u});
+  $('#runtiers').innerHTML=m.tiers.map((t,i)=>`<div class="tier"><span>${t.name}</span><div class="tr"><i style="width:${(t.cap-used[i])/Math.max(...m.tiers.map(x=>x.cap))*100}%"></i></div><span class="v">${M(t.cap-used[i])}</span></div>`).join('');
+  const b=rmode==='atl'?ATL:SVB, x0=40,y0=20,w=470,h=250, ymin=b.dep*(1-m.eff)*.9,ymax=b.dep;
+  const px=i=>x0+i/10*w, py=v=>y0+(ymax-v)/(ymax-ymin)*h; let pts='';
+  for(let i=0;i<=d;i++)pts+=`${px(i)},${py(b.dep-m.out*CUM[i])} `;
+  const E=rmode==='svb'?4:10; let ghost=''; for(let k=0;k<=E;k++)ghost+=`${px(k)},${py(b.dep-m.out*CUM[k])} `;
+  const ex=px(E), ey=py(b.dep-m.out*CUM[E]), endTxt=rmode==='svb'?`Closed day ${E}`:`$${(b.dep-m.out).toFixed(0)}M · open`;
+  const mono='font-family="IBM Plex Mono,monospace"';
+  $('#runchart').innerHTML=`<svg viewBox="0 0 540 310" width="100%"><line x1="${x0}" x2="${x0+w}" y1="${y0+h}" y2="${y0+h}" stroke="#EAF6F7" stroke-opacity=".4"/>${[0,2,4,6,8,10].map(i=>`<text x="${px(i)}" y="${y0+h+26}" text-anchor="middle" font-size="18" fill="#EAF6F7" opacity=".7" ${mono}>D${i}</text>`).join('')}<polyline points="${ghost}" fill="none" stroke="#5ED3C9" stroke-opacity=".35" stroke-width="3" stroke-dasharray="6 7"/>${rmode==='svb'?`<g stroke="#E5604D" stroke-width="4" stroke-linecap="round"><line x1="${ex-9}" y1="${ey-9}" x2="${ex+9}" y2="${ey+9}"/><line x1="${ex+9}" y1="${ey-9}" x2="${ex-9}" y2="${ey+9}"/></g>`:`<circle cx="${ex}" cy="${ey}" r="6" fill="none" stroke="#5ED3C9" stroke-opacity=".6" stroke-width="2"/>`}<text x="${rmode==='svb'?ex+18:ex}" y="${rmode==='svb'?ey+6:ey-18}" text-anchor="${rmode==='svb'?'start':'end'}" font-size="18" fill="${rmode==='svb'?'#F08A7A':'#8FD9BF'}" ${mono}>${endTxt}</text><polyline points="${pts}" fill="none" stroke="#5ED3C9" stroke-width="4"/><circle cx="${px(d)}" cy="${py(b.dep-m.out*CUM[d])}" r="8" fill="#5ED3C9"/><text x="${x0}" y="14" font-size="18" fill="#EAF6F7" opacity=".7" ${mono}>$${b.dep}M</text></svg>`;
+  $('#runstat').textContent=`Day ${d} · ${M(cum)} out · deposits $${(b.dep-cum).toFixed(0)}M`;
+  return used;
+}
+function runPreview(){
+  const svb=rmode==='svb';
+  $('#runfeed').innerHTML=`<li class="ph"><b>SCENARIO</b>Rates +${HS.shock}bp, loan losses +${HS.credit} pts, ${svb?pct(HSVB.eff):V.runPct} of deposits leave.</li>`+
+    (svb?[['D1','Cash runs out; bonds must be sold at a loss'],['D2','Marked equity turns negative'],['D4','Regulators close the bank']]
+        :[['D1','Contingency committee; hourly deposit watch'],['D2','Repo against Treasuries, every customer messaged'],['D10','Run over, bank open, capital intact']])
+    .map(([d,t])=>`<li class="ph${svb?' bd':''}"><b>${d}</b>${t}</li>`).join('')+`<li class="ph cue">Press ▶ Start run: ten days in about 16 seconds.</li>`;
+}
+function runCompare(){
+  const row=(nm,b,m,dur,backup,end,k)=>`<tr class="${rmode===k?'cur':''}"><td><b>${nm}</b></td><td class="n">${pct(b.unins)}</td><td class="n">${M(m.total)} vs ${M(m.out)} · <b class="${m.cov<1?'bad':'ok'}">${m.cov.toFixed(1)}x</b></td><td class="n">${dur} yrs</td><td>${backup}</td><td class="${m.equityAfter<=0?'bad':'ok'}">${end}</td></tr>`;
+  $('#runcmp').innerHTML=`<table class="t"><tr><th>Bank</th><th class="n">Uninsured</th><th class="n">Liquidity vs outflow</th><th class="n">Bond duration</th><th>Backup funding</th><th>Ending</th></tr>`
+    +row('Haven',ATL,H,ASM.dur,`Repo on Treasuries + ${V.fhlb} FHLB`,`Open · equity ${M(H.equityAfter,1)}`,'atl')
+    +row('SVB-style bank',SVB,HSVB,S.dur,`Must sell bonds · ${M(S.fhlb)} lines`,`Closed day 4 · equity ${M(HSVB.equityAfter,1)}`,'svb')+`</table>`;
+}
+function runModel(){return model(rmode==='atl'?ATL:SVB,HS.shock,HS.intensity,HS.credit)}
+function resetRun(){clearInterval(rtimer);rtimer=null;rday=0;const m=runModel();renderRun(0,m);runPreview();const lc=$('#runlcr');if(lc){lc.textContent=rmode==='atl'?V.lcr:'Not required';lc.style.color=rmode==='atl'?'#8FD9BF':'var(--terra)';$('#runlcrs').textContent=rmode==='atl'?'rule ≥ '+V.lcrMin+' · '+V.hqla+' ÷ '+V.lcrOut:'real SVB was exempt (2019 rule)'}const e=$('#runeq');e.textContent=M(m.equityAfter,1);e.style.color=m.equityAfter<=0?'var(--terra)':'';$('#runbtn').textContent='▶ Start run';$('#runbtn').classList.add('idle');runCompare()}
+function startRun(){
+  if(rtimer){return}
+  if(rday>=10)resetRun();
+  const m=runModel(); let prev=[0,0,0]; $('#runfeed').innerHTML=''; $('#runbtn').classList.remove('idle'); $('#runbtn').textContent='Running…';
+  rtimer=setInterval(()=>{
+    rday++; const used=renderRun(rday,m);
+    runFeedText(m,rday,used,prev).forEach(([t,bad])=>{const li=document.createElement('li');if(bad)li.className='bd';li.innerHTML=`<b>D${rday}</b>${t}`;$('#runfeed').prepend(li)});while($('#runfeed').children.length>5)$('#runfeed').lastChild.remove();
+    prev=used;
+    if(rday>=10||(rmode==='svb'&&rday>=4)){clearInterval(rtimer);rtimer=null;$('#runbtn').textContent='↺ Replay';rday=10}
+  },1600);
+}
+$('#runbtn').addEventListener('click',()=>{if(!rtimer&&rday>=10){resetRun()}startRun()});
+$('#runmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rmode=b.dataset.m;$$('#runmode button').forEach(x=>x.classList.toggle('on',x===b));resetRun()});
+
+/* ===== hero Mentor chat (punch #1) ===== */
+let mT=[];
+function playMentor(){
+  const m=$('#mentor'); if(!m)return;
+  mT.forEach(clearTimeout); mT=[]; m.classList.remove('thinking');
+  const steps=$$('[data-m]',m), typed=$('.ans .typed',m), html=$('.ans .ghost',m).innerHTML, chip=$('.chipb.f',m);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){m.classList.remove('play');return}
+  m.classList.add('play'); steps.forEach(e=>e.classList.remove('in')); chip.classList.remove('tap'); typed.innerHTML='';
+  const at=(t,f)=>mT.push(setTimeout(f,t)), step=k=>$(`[data-m="${k}"]`,m).classList.add('in');
+  const plain=html.replace(/<[^>]+>/g,''), speed=24;
+  at(500,()=>step(1));
+  at(1200,()=>{m.classList.add('thinking');step(2);typed.innerHTML='<span class="dots"><i></i><i></i><i></i></span>'});
+  at(2600,()=>{let i=0;const tick=()=>{i+=2;typed.textContent=plain.slice(0,i);if(i<plain.length)mT.push(setTimeout(tick,speed));else{typed.innerHTML=html;m.classList.remove('thinking')}};tick()});
+  const done=2600+Math.ceil(plain.length/2)*speed;
+  at(done+350,()=>step(3));
+  at(done+1500,()=>chip.classList.add('tap'));
+  at(done+1750,()=>{chip.classList.remove('tap');step(4)});
+}
+
+/* ===== deck engine ===== */
+const slides=$$('.slide'), N_SL=slides.length, stage=$('#stage'); let cur=0, t0=null;
+const secs=slides.map(s=>+s.dataset.sec||0), start=[]; secs.reduce((a,s,i)=>(start[i]=a,a+s),0);
+const TOTAL=secs.reduce((a,b)=>a+b,0);
+slides.forEach((s,i)=>{ if(!s.hasAttribute('data-nofoot')){const f=document.createElement('div');f.className='foot';f.innerHTML=`<b>HAVEN BANK · ILLUSTRATIVE MODEL, NOT A REAL INSTITUTION</b><b>${s.dataset.topic} · ${i+1} / ${N_SL}</b>`;s.appendChild(f)} });
+slides.forEach(s=>{if(s.classList.contains('hero'))return;const kids=[...s.children].filter(c=>!c.classList.contains('foot'));if(kids.length<3&&!kids[0].classList.contains('eyebrow'))return;
+  let i=kids[0].classList.contains('eyebrow')?2:1;if(kids.length<=i)return;kids[i].classList.add('fb');kids[kids.length-1].classList.add('lb')});
+let fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`};
+addEventListener('resize',()=>fit());fit();
+function mmss(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function countUp(root){$$('[data-count]',root).forEach(el=>{const to=+el.dataset.count,fmt=el.dataset.fmt,t=performance.now();const step=n=>{const p=Math.min(1,(n-t)/1000),e=1-Math.pow(1-p,3),v=to*e;el.textContent=fmt==='int'?Math.round(v).toLocaleString('en-US'):v.toFixed(1);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+function growBars(root){setTimeout(()=>{$$('[data-w]',root).forEach(e=>e.style.width=e.dataset.w+'%')},250)}
+function show(i){
+  i=Math.max(0,Math.min(N_SL-1,i));
+  if(rtimer){clearInterval(rtimer);rtimer=null}
+  const prev=slides[cur];
+  if(prev&&prev!==slides[i]&&!RM.matches){prev.classList.add('out');clearTimeout(prev._ot);prev._ot=setTimeout(()=>prev.classList.remove('out'),650)}
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===i);if(k===i){s.classList.remove('out');s.style.animation='none';void s.offsetWidth;s.style.animation=''}}); cur=i;
+  $('#hud i').style.width=((i+1)/N_SL*100)+'%'; history.replaceState(null,'','#'+(i+1));
+  const s=slides[i]; countUp(s); growBars(s);
+  if(s.querySelector('#runbtn'))resetRun();
+  if(s.querySelector('#sshock'))updStress();
+  if(s.querySelector('#mentor'))playMentor();
+  if(i>0&&!t0){t0=Date.now();send({t:'t0',v:t0})}
+  if(!remote)send({t:'go',i});
+  upPres();
+}
+function upPres(){
+  const p=$('#pres'); if(!p.classList.contains('on')&&!PRESENTER)return;
+  const el=t0?(Date.now()-t0)/1000:0, plan=start[cur], d=el-plan;
+  $('#pclk').textContent=mmss(TOTAL-el);
+  $('#ppace').textContent=t0?(Math.abs(d)<5?'On pace':(d>0?'Behind '+mmss(d):'Ahead '+mmss(-d)))+' · plan '+mmss(plan)+' · slide '+secs[cur]+'s':'Timer starts when you leave slide 1';
+  $('#ppace').style.color=!t0||Math.abs(d)<5?'var(--sagel)':d>0?'#e8907a':'var(--brassl)';
+  $('#pnotes').textContent=slides[cur].dataset.notes||'';
+  $('#pnext').textContent=cur<N_SL-1?'NEXT: '+slides[cur+1].dataset.title:'END';
+  if(PRESENTER)upPV();
+}
+setInterval(upPres,500);
+function buildOv(){$('#ov .gr').innerHTML=slides.map((s,i)=>`<button data-i="${i}"><small>${s.dataset.topic} · ${secs[i]?secs[i]+'s':'APPENDIX'}</small>${s.dataset.title}</button>`).join('')}
+$('#ov').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);$('#ov').classList.remove('on')}else if(e.target.id==='ov')$('#ov').classList.remove('on')});
+addEventListener('keydown',e=>{
+  if(e.target.matches&&e.target.matches('input')&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();show(cur-1)}
+  else if(k==='Home')show(0);else if(k==='End')show(N_SL-1);
+  else if(k==='f'||k==='F'){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(_){}}
+  else if(k==='P'||(k==='p'&&e.shiftKey)){$('#pres').classList.toggle('on');upPres()}
+  else if(k==='p'&&!PRESENTER)openPresenter();
+  else if(k==='o'||k==='O'||k==='Escape'){$('#ov').classList.toggle('on',k!=='Escape'&&!$('#ov').classList.contains('on'))}
+  else if(k==='r'||k==='R'){t0=cur>0?Date.now():null;send({t:'t0',v:t0});upPres()}
+});
+stage.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){show(+go.dataset.go-1);return}if(PRESENTER||e.target.closest('button,input,.seg,.tabs,.btn,#pres,#ov,.bsr'))return;if(e.clientX>innerWidth*.5)show(cur+1);else show(cur-1)});
+
+/* ===== presenter window: P opens it; slides, timer and controls stay in sync both ways ===== */
+const PRESENTER=new URLSearchParams(location.search).has('presenter');
+let remote=false, peer=PRESENTER?window.opener:null, seen=new Set(), mid=0;
+const bc='BroadcastChannel' in window?new BroadcastChannel('haven-deck'):null, me=Math.random().toString(36).slice(2);
+function send(m){m.id=me+':'+(++mid);m.from=me;try{bc&&bc.postMessage(m)}catch(_){}try{peer&&!peer.closed&&peer.postMessage({haven:m},'*')}catch(_){}}
+function recv(m){
+  if(!m||m.from===me||seen.has(m.id))return; seen.add(m.id); remote=true;
+  try{
+    if(m.t==='go'&&m.i!==cur)show(m.i);
+    else if(m.t==='t0'){t0=m.v;upPres()}
+    else if(m.t==='hello'&&!PRESENTER){send({t:'state',i:cur,t0})}
+    else if(m.t==='state'&&PRESENTER){t0=m.t0;show(m.i)}
+    else if(m.t==='input'){const e=document.getElementById(m.el);if(e){e.value=m.v;e.dispatchEvent(new Event('input'))}}
+    else if(m.t==='click'){const e=stage.querySelector(m.el);if(e)e.click()}
+    else if(m.t==='bye'&&!PRESENTER){$('#pres').classList.remove('on')}
+  }finally{remote=false}
+}
+bc&&(bc.onmessage=e=>recv(e.data));
+addEventListener('message',e=>{if(e.data&&e.data.haven)recv(e.data.haven)});
+function pathOf(el){const parts=[];while(el&&el!==stage){if(el.id){parts.unshift('#'+el.id);break}parts.unshift(`:nth-child(${[...el.parentNode.children].indexOf(el)+1})`);el=el.parentNode}return parts.join(' > ')}
+const SYNC='#bsseg button,.tabs button,#smode button,#runbtn,#runmode button';
+stage.addEventListener('click',e=>{if(remote)return;const b=e.target.closest(SYNC);if(b)send({t:'click',el:pathOf(b)})},true);
+['sshock','sint','scred'].forEach(id=>$('#'+id).addEventListener('input',e=>{if(!remote)send({t:'input',el:id,v:e.target.value})}));
+function openPresenter(){
+  const u=location.href.split('#')[0].split('?')[0]+'?presenter#'+(cur+1);
+  const w=window.open(u,'haven-presenter','width=1500,height=900');
+  if(w){peer=w;$('#pres').classList.remove('on');try{w.focus()}catch(_){}}
+  else{$('#pres').classList.add('on');upPres()}   // pop-up blocked: fall back to the on-stage strip
+}
+function buildPV(){
+  document.body.classList.add('presenter'); document.title='Presenter · Haven Bank';
+  const pv=document.createElement('div'); pv.id='pv';
+  pv.innerHTML=`<div class="pvl"><div class="pvcur" id="pvcur"><div class="pvlab">NOW · <span id="pvnum"></span></div></div><div class="pvnotes" id="pvnotes"></div></div>
+  <aside class="pvr"><div class="pvclk" id="pvclk"></div><div class="pvpace" id="pvpace"></div><div class="pvbar"><i id="pvbar"></i></div>
+  <div class="pvlab">NEXT</div><div class="pvnext" id="pvnext"></div><div class="pvnt" id="pvnt"></div><div class="pvlab" style="margin-top:22px">RUN OF SHOW</div><div class="pvlist" id="pvlist"></div>
+  <div class="pvbtns"><button data-a="-1">← Back</button><button data-a="1">Next →</button><button data-a="r">Reset timer</button></div>
+  <div class="pvhint">Keys work here: ←/→ · R reset timer · O overview · this window drives the projector and the projector drives it</div></aside>`;
+  document.body.appendChild(pv);
+  pv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='r'){t0=cur>0?Date.now():null;send({t:'t0',v:t0});upPres()}else show(cur+ +a)});
+  addEventListener('beforeunload',()=>send({t:'bye'}));
+  send({t:'hello'});
+}
+let pvNextFor=-1;
+function upPV(){
+  const r=$('#pvcur').getBoundingClientRect(), k=Math.min(r.width/1920,(r.height-40)/1080);
+  stage.style.left=r.left+'px'; stage.style.top=(r.top+40)+'px'; stage.style.transform=`scale(${k})`;
+  $('#pvnum').textContent=`${cur+1} / ${N_SL} · ${slides[cur].dataset.title}`+(secs[cur]?` · ${secs[cur]}s planned`:' · appendix');
+  $('#pvnotes').textContent=slides[cur].dataset.notes||'';
+  $('#pvclk').textContent=$('#pclk').textContent; $('#pvpace').textContent=$('#ppace').textContent; $('#pvpace').style.color=$('#ppace').style.color;
+  const el=t0?(Date.now()-t0)/1000:0; $('#pvbar').style.width=Math.min(100,el/TOTAL*100)+'%';
+  if(pvNextFor!==cur){pvNextFor=cur;const box=$('#pvnext');box.innerHTML='';
+    if(cur<N_SL-1){const c=slides[cur+1].cloneNode(true);c.classList.add('active');c.classList.remove('out');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.removeAttribute('id');
+      const w=document.createElement('div');w.className='pvthumb';w.appendChild(c);box.appendChild(w);
+      requestAnimationFrame(()=>{w.style.transform=`scale(${box.clientWidth/1920})`;box.style.height=box.clientWidth*1080/1920+'px'})}
+    $('#pvnt').textContent=cur<N_SL-1?slides[cur+1].dataset.title:'End of deck';
+    $('#pvlist').innerHTML=slides.map((s,i)=>i<cur||i>cur+5?'':`<div class="${i===cur?'on':''}"><span>${mmss(start[i])}</span>${i+1} · ${s.dataset.title}<em>${secs[i]?secs[i]+'s':'appx'}</em></div>`).join('');}
+}
+if(PRESENTER){buildPV();fit=()=>{pvNextFor=-1;upPV()};addEventListener('resize',()=>{pvNextFor=-1;upPV()})}
+
+fillValues(); renderClose(); initCharts(); renderBS(); updStress(); resetRun(); buildOv();
+window.__deck={QA,LCR,PLAN,CHECKS,ASM,V,N,ATL,SVB,INC,H,HSVB,RWA,LIABS,TOTAL,model};
+show(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+
+</script></body></html>
