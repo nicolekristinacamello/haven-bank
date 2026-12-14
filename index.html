@@ -647,14 +647,14 @@ h1.two>span,h1.two>em,h2.two>span,h2.two>em{display:block;white-space:nowrap}
 
 <!-- 12 COMPETITION -->
 <section class="slide light" data-sec="60" data-title="Competition and profitability" data-topic="12"
- data-notes="Competitors: neobanks like Chime and SoFi are app-first, big banks like Ally and Capital One lend but don't guide, and budgeting apps guide but can't lend. Haven does both. Year one: {nii} of net interest income plus {fees} of fees, minus {opex} of costs and {prov} of expected loan losses, leaves {pretax}. Break-even by design. Then we grow {growth2} and {growth3}, costs grow slower, and by year three we earn {net3}: a {roe3} return on equity, efficiency at {eff3}. No new capital needed: CET1 is still {cet13}.">
+ data-notes="Competitors: neobanks like Chime and SoFi are app-first, big banks like Ally and Capital One lend but don't guide, and budgeting apps guide but can't lend. Haven does both. Year one: {nii} of net interest income plus {fees} of fees, minus {opex} of costs and {prov} of expected loan losses, leaves {pretax}. Break-even by design. Then we grow {growth2} and {growth3}, costs grow slower, and by year three we earn {net3}: a {roe3} return on equity, efficiency at {eff3}. Growth slows after that, and by year five ROE reaches {roe5}. No new capital needed: CET1 is still {cet15}.">
   <div class="eyebrow rise">12 · Competition and profitability</div>
   <h2 class="rise" style="--d:1">Apps guide. Banks lend. <em>Haven does both.</em></h2>
   <div class="grid g2" style="gap:50px;margin-top:20px">
     <div class="rise" style="--d:2"><div class="mono small">POSITIONING (ILLUSTRATIVE)</div><div id="posmap"></div></div>
     <div class="rise" style="--d:3"><div class="mono small">YEAR-1 PATH TO PROFIT ($M)</div><div id="wfall"></div>
-      <div class="mono small" style="margin-top:4px">3-YEAR PATH · NET INCOME ($M) AND RETURN ON EQUITY</div><div id="path3"></div>
-      <div class="mono" style="font-size:18px;line-height:1.4;margin-top:2px">No new capital needed · year-3 CET1 <span data-v="cet13"></span> · leverage <span data-v="lev3"></span> (new-bank bar <span data-v="newBankLev"></span>)</div></div>
+      <div class="mono small" style="margin-top:4px">5-YEAR PATH · RETURN ON EQUITY AND NET INCOME ($M)</div><div id="path3"></div>
+      <div class="mono" style="font-size:18px;line-height:1.4;margin-top:2px">No new capital · year-5 CET1 <span data-v="cet15"></span> · leverage <span data-v="lev5"></span> (bar <span data-v="newBankLev"></span>)</div></div>
   </div>
 </section>
 
@@ -750,10 +750,10 @@ const ASM={
   yld:{refi:.065, personal:.11, card:.18, secs:.04, cash:.0375}, depCost:.0258, savBeta:.60,
   loss:{refi:.008, personal:.04, card:.07},
   fees:{interchange:4.0, other:2.0}, opex:29.0,
-  // 3-year plan: year 1 is the income statement above; years 2-3 grow the balance sheet.
+  // 5-year plan: year 1 is the income statement above; years 2-5 grow the balance sheet (growth slows each year).
   // Balances, fees and provisions scale with assets (same mix, same loss rates); opex grows slower
   // (operating leverage); NIM lifts as loans become a larger share. No new capital is raised.
-  plan:{growth:[.30,.25], opexGrowth:[.20,.15], nimLift:[.0010,.0020], tax:.21},
+  plan:{growth:[.30,.25,.20,.15], opexGrowth:[.20,.15,.12,.10], nimLift:[.0010,.0020,.0020,.0020], tax:.21},
   niiPer100:-1.0,                // change in annual NII per +100bp ($M)
   // Policy limits
   lim:{borrower:150, employer:.03, refi:.45, unsecured:.60, refiTerm:7},
@@ -791,14 +791,14 @@ const LCR=(()=>{const L=ASM.lcr, l1=B.cash+B.ust, l2=(B.mbs+B.agy)*(1-L.l2aHairc
   const out=DEP*(1-ASM.uninsured)*L.runInsured+DEP*ASM.uninsured*L.runUnins+B.otherLiab*L.runOther;
   return {l1,l2,hqla,out,ratio:hqla/out}})();
 const PLAN=(()=>{const P=ASM.plan, yrs=[]; let sc=1, opex=ASM.opex, eq=B.equity;
-  for(let y=1;y<=3;y++){
+  for(let y=1;y<=P.growth.length+1;y++){
     if(y>1){sc*=1+P.growth[y-2]; opex*=1+P.opexGrowth[y-2]}
     const assets=(B.cash+SECS+LOANS_N+B.other)*sc, nii=INC.nii*sc+(y>1?assets*P.nimLift[y-2]:0), fees=INC.fees*sc, prov=INC.prov*sc;
     const pretax=nii+fees-opex-prov, net=pretax*(1-P.tax), eq0=eq; eq+=net;
     yrs.push({y,sc,assets,nii,fees,opex,prov,pretax,net,eq0,eq1:eq,roe:net/((eq0+eq)/2),eff:opex/(nii+fees),
       customers:ASM.customers*sc,cet1:eq/(RWA*sc),lev:eq/assets});
   }
-  return yrs})(), Y3=PLAN[2];
+  return yrs})(), Y3=PLAN[2], Y5=PLAN[PLAN.length-1];
 
 function model(b,shock,pct,credit=0){
   const loss=b.secs*b.dur*shock/10000, secsAfter=b.secs-loss, cl=b.loansGross*credit/100;
@@ -843,6 +843,7 @@ const V={
   eff1:pct(INC.eff), eff3:pct(Y3.eff), roe3:pct(Y3.roe,1), roe1:pct(PLAN[0].roe,1), net3:usd(Y3.net,1), assets3:usd(Y3.assets),
   customers3:(Math.round(Y3.customers/1000)*1000).toLocaleString('en-US'), cet13:pct(Y3.cet1,1), lev3:pct(Y3.lev,1), newBankLev:pct(ASM.req.newBankLev),
   growth2:pct(ASM.plan.growth[0]), growth3:pct(ASM.plan.growth[1]), tax:pct(ASM.plan.tax), equity3:usd(Y3.eq1,1),
+  roe4:pct(PLAN[3].roe,1), roe5:pct(Y5.roe,1), net5:usd(Y5.net,1), eff5:pct(Y5.eff), cet15:pct(Y5.cet1,1), lev5:pct(Y5.lev,1), assets5:usd(Y5.assets), growth4:pct(ASM.plan.growth[2]), growth5:pct(ASM.plan.growth[3]),
   yRefi:pct(ASM.yld.refi,1), yPers:pct(ASM.yld.personal,1), yCard:pct(ASM.yld.card,1), ySecsCash:pct(ASM.yld.secs,1)+' / '+pct(ASM.yld.cash,2), depCost:pct(ASM.depCost,1),
   revPerCust:'$'+Math.round((INC.nii+INC.fees)*1e6/ASM.customers), opexPerCust:'$'+Math.round(ASM.opex*1e6/ASM.customers),
   paybackMo:String(Math.round(ASM.mkt.budget/((INC.nii+INC.fees-ASM.opex+ASM.mkt.budget-INC.prov)/12))),
@@ -985,15 +986,14 @@ function initCharts(){
   wf.forEach((r,i)=>{const lo=Math.min(r[1],r[2]),hi=Math.max(r[1],r[2]),x=30+i*140;
     w+=`<rect x="${x}" y="${base-hi*sc2}" width="100" height="${Math.max((hi-lo)*sc2,3)}" fill="${r[3]}" rx="8"/><text x="${x+50}" y="${base-hi*sc2-9}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="21">${r[4]}</text><text x="${x+50}" y="${base+30}" text-anchor="middle" font-size="21">${r[0]}</text>`;});
   $('#wfall').innerHTML=`<svg viewBox="0 0 740 262" width="100%"><line x1="20" x2="730" y1="${base}" y2="${base}" stroke="#0A2A33"/>${w}</svg>`;
-  // 3-year path: net income bars, ROE above, efficiency and size below
-  const mxN=Math.max(...PLAN.map(p=>p.net)), b3=170; let g3='';
-  PLAN.forEach((p,i)=>{const x=40+i*240, h=Math.max(p.net/mxN*110,4), last=i===2;
-    g3+=`<rect x="${x}" y="${b3-h}" width="150" height="${h}" rx="8" fill="${last?'#0E7C8C':'#0A2A33'}" opacity="${last?1:.35+i*.25}"/>
-    <text x="${x+75}" y="${b3-h-36}" text-anchor="middle" font-size="27" font-weight="700" fill="${last?'#0E7C8C':'#0A2A33'}">ROE ${pct(p.roe,1)}</text>
-    <text x="${x+75}" y="${b3-h-10}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="19">net ${n1(p.net)}</text>
-    <text x="${x+75}" y="${b3+28}" text-anchor="middle" font-size="21" font-weight="600">Year ${p.y}</text>
-    <text x="${x+75}" y="${b3+54}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="18">eff ${pct(p.eff)} · ${usd(p.assets)}</text>`;
-    if(i<2)g3+=`<text x="${x+195}" y="${b3-40}" text-anchor="middle" font-size="26" fill="#0E7C8C">→</text>`});
+  // 5-year path: net income bars, ROE above, efficiency below
+  const mxN=Math.max(...PLAN.map(p=>p.net)), b3=170, st=142; let g3='';
+  PLAN.forEach((p,i)=>{const x=30+i*st, h=Math.max(p.net/mxN*110,4), last=i===PLAN.length-1, hi=last;
+    g3+=`<rect x="${x}" y="${b3-h}" width="104" height="${h}" rx="8" fill="${hi?'#0E7C8C':'#0A2A33'}" opacity="${hi?1:.4+i*.1}"/>
+    <text x="${x+52}" y="${b3-h-34}" text-anchor="middle" font-size="25" font-weight="700" fill="${hi?'#0E7C8C':'#0A2A33'}">${pct(p.roe,1)}</text>
+    <text x="${x+52}" y="${b3-h-10}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17">net ${n1(p.net)}</text>
+    <text x="${x+52}" y="${b3+28}" text-anchor="middle" font-size="21" font-weight="600">Year ${p.y}</text>
+    <text x="${x+52}" y="${b3+54}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17">eff ${pct(p.eff)}</text>`});
   $('#path3').innerHTML=`<svg viewBox="0 0 740 232" width="100%"><line x1="20" x2="730" y1="${b3}" y2="${b3}" stroke="#0A2A33"/>${g3}</svg>`;
 }
 
