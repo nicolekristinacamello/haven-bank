@@ -619,7 +619,7 @@ h1.two>span,h1.two>em,h2.two>span,h2.two>em{display:block;white-space:nowrap}
 
 <!-- 10 CAPITAL -->
 <section class="slide light" data-sec="60" data-title="Capital, leverage and regulation" data-topic="10"
- data-notes="Capital is the shock absorber. Our CET1 ratio is {cet1} against a {cet1Req} Basel III minimum plus buffer, and leverage is {lev} against {levReq}. The math is at the bottom: risk-weighted assets of {rwa}, mostly loans. No dividends for three years. From Basel III we take capital quality, buffers and the liquidity coverage ratio: ours is {lcr}. From Dodd-Frank we take stress testing, resolution planning and the CFPB's fair-lending rules. And because the 2018 rollback let SVB skip these rules, we don't treat the legal minimum as our standard.">
+ data-notes="Capital is the shock absorber. Our CET1 ratio is {cet1} against a {cet1Req} Basel III minimum plus buffer, and leverage is {lev} against {levReq}. The math is at the bottom: risk-weighted assets of {rwa}, mostly loans. No dividends for {divNoYrs} years: every dollar stays as a cushion. From year {divYr} we pay out {payout} of profit. From Basel III we take capital quality, buffers and the liquidity coverage ratio: ours is {lcr}. From Dodd-Frank we take stress testing, resolution planning and the CFPB's fair-lending rules. And because the 2018 rollback let SVB skip these rules, we don't treat the legal minimum as our standard.">
   <div class="eyebrow rise">10 · Capital, leverage and regulation</div>
   <h2 class="rise" style="--d:1">Capital <em>far above</em> every line.</h2>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:56px;margin-top:30px">
@@ -630,7 +630,7 @@ h1.two>span,h1.two>em,h2.two>span,h2.two>em{display:block;white-space:nowrap}
     </div>
   </div>
   <div class="rise" style="--d:5;margin-top:22px"><div class="mono small" style="margin-bottom:10px">HOW CET1 IS CALCULATED ($M)</div><div id="rwaviz"></div></div>
-  <p class="lead rise" style="--d:6;font-size:25px">No dividends for three years. New banks also need a charter, FDIC approval and extra early capital.</p>
+  <p class="lead rise" style="--d:6;font-size:25px">No dividends for <span data-v="divNoYrs"></span> years, then <span data-v="payout"></span> of profit from year <span data-v="divYr"></span>. New banks also need a charter, FDIC approval and extra early capital.</p>
 </section>
 
 <!-- 11 TECH -->
@@ -647,14 +647,14 @@ h1.two>span,h1.two>em,h2.two>span,h2.two>em{display:block;white-space:nowrap}
 
 <!-- 12 COMPETITION -->
 <section class="slide light" data-sec="60" data-title="Competition and profitability" data-topic="12"
- data-notes="Competitors: neobanks like Chime and SoFi are app-first, big banks like Ally and Capital One lend but don't guide, and budgeting apps guide but can't lend. Haven does both. Year one: {nii} of net interest income plus {fees} of fees, minus {opex} of costs and {prov} of expected loan losses, leaves {pretax}. Break-even by design. Then we grow {growth2} and {growth3}, costs grow slower, and by year three we earn {net3}: a {roe3} return on equity, efficiency at {eff3}. Growth slows after that, and by year five ROE reaches {roe5}. No new capital needed: CET1 is still {cet15}.">
+ data-notes="Competitors: neobanks like Chime and SoFi are app-first, big banks like Ally and Capital One lend but don't guide, and budgeting apps guide but can't lend. Haven does both. Year one: {nii} of net interest income plus {fees} of fees, minus {opex} of costs and {prov} of expected loan losses, leaves {pretax}. Break-even by design. Then we grow {growth2} and {growth3}, costs grow slower, and by year three we earn {net3}: a {roe3} return on equity, efficiency at {eff3}. Growth slows after that, we start paying dividends in year {divYr}, and by year five ROE reaches {roe5}. No new capital needed: CET1 is still {cet15}.">
   <div class="eyebrow rise">12 · Competition and profitability</div>
   <h2 class="rise" style="--d:1">Apps guide. Banks lend. <em>Haven does both.</em></h2>
   <div class="grid g2" style="gap:50px;margin-top:20px">
     <div class="rise" style="--d:2"><div class="mono small">POSITIONING (ILLUSTRATIVE)</div><div id="posmap"></div></div>
     <div class="rise" style="--d:3"><div class="mono small">YEAR-1 PATH TO PROFIT ($M)</div><div id="wfall"></div>
       <div class="mono small" style="margin-top:4px">5-YEAR PATH · RETURN ON EQUITY AND NET INCOME ($M)</div><div id="path3"></div>
-      <div class="mono" style="font-size:18px;line-height:1.4;margin-top:2px">No new capital · year-5 CET1 <span data-v="cet15"></span> · leverage <span data-v="lev5"></span> (bar <span data-v="newBankLev"></span>)</div></div>
+      <div class="mono" style="font-size:18px;line-height:1.4;margin-top:2px">Dividends from yr <span data-v="divYr"></span> · yr-5 CET1 <span data-v="cet15"></span> · leverage <span data-v="lev5"></span> (bar <span data-v="newBankLev"></span>)</div></div>
   </div>
 </section>
 
@@ -753,7 +753,8 @@ const ASM={
   // 5-year plan: year 1 is the income statement above; years 2-5 grow the balance sheet (growth slows each year).
   // Balances, fees and provisions scale with assets (same mix, same loss rates); opex grows slower
   // (operating leverage); NIM lifts as loans become a larger share. No new capital is raised.
-  plan:{growth:[.30,.25,.20,.15], opexGrowth:[.20,.15,.12,.10], nimLift:[.0010,.0020,.0020,.0020], tax:.21},
+  plan:{growth:[.30,.25,.20,.15], opexGrowth:[.20,.15,.12,.10], nimLift:[.0010,.0020,.0020,.0020], tax:.21,
+    payout:[0,0,0,.30,.30]},   // share of each year's profit paid as dividends: none for 3 years, then 30%
   niiPer100:-1.0,                // change in annual NII per +100bp ($M)
   // Policy limits
   lim:{borrower:150, employer:.03, refi:.45, unsecured:.60, refiTerm:7},
@@ -794,8 +795,8 @@ const PLAN=(()=>{const P=ASM.plan, yrs=[]; let sc=1, opex=ASM.opex, eq=B.equity;
   for(let y=1;y<=P.growth.length+1;y++){
     if(y>1){sc*=1+P.growth[y-2]; opex*=1+P.opexGrowth[y-2]}
     const assets=(B.cash+SECS+LOANS_N+B.other)*sc, nii=INC.nii*sc+(y>1?assets*P.nimLift[y-2]:0), fees=INC.fees*sc, prov=INC.prov*sc;
-    const pretax=nii+fees-opex-prov, net=pretax*(1-P.tax), eq0=eq; eq+=net;
-    yrs.push({y,sc,assets,nii,fees,opex,prov,pretax,net,eq0,eq1:eq,roe:net/((eq0+eq)/2),eff:opex/(nii+fees),
+    const pretax=nii+fees-opex-prov, net=pretax*(1-P.tax), div=net*P.payout[y-1], eq0=eq; eq+=net-div;
+    yrs.push({y,sc,assets,nii,fees,opex,prov,pretax,net,div,eq0,eq1:eq,roe:net/((eq0+eq)/2),eff:opex/(nii+fees),
       customers:ASM.customers*sc,cet1:eq/(RWA*sc),lev:eq/assets});
   }
   return yrs})(), Y3=PLAN[2], Y5=PLAN[PLAN.length-1];
@@ -844,6 +845,7 @@ const V={
   customers3:(Math.round(Y3.customers/1000)*1000).toLocaleString('en-US'), cet13:pct(Y3.cet1,1), lev3:pct(Y3.lev,1), newBankLev:pct(ASM.req.newBankLev),
   growth2:pct(ASM.plan.growth[0]), growth3:pct(ASM.plan.growth[1]), tax:pct(ASM.plan.tax), equity3:usd(Y3.eq1,1),
   roe4:pct(PLAN[3].roe,1), roe5:pct(Y5.roe,1), net5:usd(Y5.net,1), eff5:pct(Y5.eff), cet15:pct(Y5.cet1,1), lev5:pct(Y5.lev,1), assets5:usd(Y5.assets), growth4:pct(ASM.plan.growth[2]), growth5:pct(ASM.plan.growth[3]),
+  payout:pct(ASM.plan.payout[3]), divYr:String(ASM.plan.payout.findIndex(x=>x>0)+1), divNoYrs:['zero','one','two','three','four','five'][ASM.plan.payout.findIndex(x=>x>0)], div45:usd(PLAN[3].div+Y5.div,1),
   yRefi:pct(ASM.yld.refi,1), yPers:pct(ASM.yld.personal,1), yCard:pct(ASM.yld.card,1), ySecsCash:pct(ASM.yld.secs,1)+' / '+pct(ASM.yld.cash,2), depCost:pct(ASM.depCost,1),
   revPerCust:'$'+Math.round((INC.nii+INC.fees)*1e6/ASM.customers), opexPerCust:'$'+Math.round(ASM.opex*1e6/ASM.customers),
   paybackMo:String(Math.round(ASM.mkt.budget/((INC.nii+INC.fees-ASM.opex+ASM.mkt.budget-INC.prov)/12))),
